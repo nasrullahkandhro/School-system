@@ -1,0 +1,2678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>SMS – Govt Pilot HSS Larkana</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700;900&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════
+   ROOT VARIABLES & RESET
+════════════════════════════════════════════ */
+:root {
+  --navy:     #0B1E3D;
+  --navy2:    #132A52;
+  --navy3:    #1E3A6E;
+  --emerald:  #1B6B4A;
+  --emerald2: #24894F;
+  --gold:     #C8940A;
+  --gold2:    #F0B429;
+  --crimson:  #B82020;
+  --white:    #FFFFFF;
+  --off:      #F7F9FC;
+  --light:    #EEF2F9;
+  --border:   #D4DDED;
+  --text:     #0F1F3C;
+  --muted:    #6B7FA3;
+  --shadow:   0 4px 24px rgba(11,30,61,.10);
+  --shadow-lg:0 12px 48px rgba(11,30,61,.18);
+  --radius:   12px;
+  --radius-lg:18px;
+  --sidebar-w:260px;
+  --topbar-h: 64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Karla',sans-serif;background:var(--off);color:var(--text);min-height:100vh;overflow-x:hidden}
+img{max-width:100%}
+button{cursor:pointer;font-family:'Karla',sans-serif}
+input,select,textarea{font-family:'Karla',sans-serif}
+
+/* ════════════════════════════════════════════
+   SIDEBAR
+════════════════════════════════════════════ */
+#sidebar {
+  position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);
+  background:var(--navy);
+  display:flex;flex-direction:column;z-index:200;
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+  overflow-y:auto;overflow-x:hidden;
+}
+#sidebar::-webkit-scrollbar{width:4px}
+#sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+
+.sb-brand {
+  padding:22px 20px 18px;
+  border-bottom:1px solid rgba(200,148,10,.2);
+  display:flex;align-items:center;gap:12px;
+}
+.sb-brand-icon {
+  width:42px;height:42px;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.sb-brand-text .school {
+  font-family:'Crimson Pro',serif;color:#fff;font-size:13.5px;font-weight:700;line-height:1.3;
+}
+.sb-brand-text .session {
+  color:rgba(240,180,41,.7);font-size:11px;margin-top:2px;
+}
+
+.sb-section{padding:10px 0}
+.sb-section-label{
+  color:rgba(200,148,10,.55);font-size:9.5px;text-transform:uppercase;
+  letter-spacing:2px;padding:8px 20px 4px;font-weight:700;
+}
+.sb-item {
+  display:flex;align-items:center;gap:11px;padding:11px 20px;
+  color:rgba(255,255,255,.65);cursor:pointer;transition:all .2s;
+  font-size:13.5px;font-weight:500;border-left:3px solid transparent;
+  position:relative;
+}
+.sb-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.sb-item.active{background:rgba(200,148,10,.15);color:var(--gold2);border-left-color:var(--gold)}
+.sb-item .sb-icon{
+  width:30px;height:30px;background:rgba(255,255,255,.07);border-radius:7px;
+  display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;
+}
+.sb-item.active .sb-icon{background:rgba(200,148,10,.2)}
+
+/* ════════════════════════════════════════════
+   MAIN CONTENT
+════════════════════════════════════════════ */
+#main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
+
+/* ════════════════════════════════════════════
+   TOPBAR
+════════════════════════════════════════════ */
+#topbar{
+  height:var(--topbar-h);background:var(--white);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+}
+.tb-left{display:flex;align-items:center;gap:14px}
+#hamburger{
+  display:none;width:38px;height:38px;border:1.5px solid var(--border);
+  border-radius:8px;background:transparent;align-items:center;justify-content:center;
+  font-size:18px;color:var(--text);
+}
+#topbar-title{font-family:'Crimson Pro',serif;font-size:20px;color:var(--navy);font-weight:700}
+.tb-search{
+  display:flex;align-items:center;gap:8px;background:var(--off);
+  border:1.5px solid var(--border);border-radius:10px;padding:8px 14px;
+  min-width:240px;transition:border .2s;
+}
+.tb-search:focus-within{border-color:var(--navy3)}
+.tb-search input{border:none;background:transparent;outline:none;font-size:13px;color:var(--text);width:100%}
+.tb-right{display:flex;align-items:center;gap:10px}
+.tb-badge{
+  background:var(--navy);color:#fff;border-radius:8px;
+  padding:6px 14px;font-size:12px;font-weight:600;
+}
+
+/* ════════════════════════════════════════════
+   PAGES
+════════════════════════════════════════════ */
+.page{display:none;padding:24px;flex:1;animation:fadeIn .25s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ════════════════════════════════════════════
+   PAGE HEADER
+════════════════════════════════════════════ */
+.pg-header{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  margin-bottom:22px;flex-wrap:wrap;gap:12px;
+}
+.pg-header-text h2{font-family:'Crimson Pro',serif;font-size:26px;color:var(--navy);font-weight:700}
+.pg-header-text p{color:var(--muted);font-size:13px;margin-top:2px}
+.pg-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ════════════════════════════════════════════
+   CARDS
+════════════════════════════════════════════ */
+.card{
+  background:var(--white);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden;
+}
+.card-head{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy3) 100%);
+  color:#fff;padding:16px 22px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:3px solid var(--gold);
+}
+.card-head h3{font-family:'Crimson Pro',serif;font-size:17px;font-weight:700}
+.card-body{padding:22px}
+
+/* ════════════════════════════════════════════
+   STAT CARDS
+════════════════════════════════════════════ */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat{
+  background:var(--white);border-radius:var(--radius-lg);padding:22px 20px;
+  box-shadow:var(--shadow);border:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.stat::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--c1),var(--c2));
+}
+.stat.s-navy{--c1:var(--navy);--c2:var(--navy3)}
+.stat.s-green{--c1:var(--emerald);--c2:var(--emerald2)}
+.stat.s-red{--c1:#B82020;--c2:#E53935}
+.stat.s-gold{--c1:var(--gold);--c2:var(--gold2)}
+.stat .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+.stat .val{font-family:'Crimson Pro',serif;font-size:42px;font-weight:900;color:var(--navy);line-height:1;margin:6px 0 2px}
+.stat .sub{font-size:12px;color:var(--muted)}
+.stat .ico{
+  position:absolute;right:16px;bottom:16px;font-size:38px;opacity:.07;
+}
+
+/* ════════════════════════════════════════════
+   BUTTONS
+════════════════════════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:10px 18px;
+  border-radius:9px;border:none;font-size:13px;font-weight:600;
+  transition:all .18s;white-space:nowrap;letter-spacing:.2px;
+}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy2)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#a07800}
+.btn-green{background:var(--emerald);color:#fff}
+.btn-green:hover{background:#145938}
+.btn-red{background:var(--crimson);color:#fff}
+.btn-red:hover{background:#8B1010}
+.btn-ghost{background:transparent;border:1.5px solid var(--border);color:var(--text)}
+.btn-ghost:hover{background:var(--light)}
+.btn-sm{padding:6px 12px;font-size:12px;border-radius:7px}
+.btn-xs{padding:4px 9px;font-size:11px;border-radius:6px}
+
+/* ════════════════════════════════════════════
+   TABLE
+════════════════════════════════════════════ */
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl thead tr{background:var(--navy);color:#fff}
+.tbl thead th{padding:12px 14px;text-align:left;font-weight:600;white-space:nowrap;font-size:12px;text-transform:uppercase;letter-spacing:.7px}
+.tbl tbody tr{border-bottom:1px solid var(--border);transition:background .12s}
+.tbl tbody tr:hover{background:#F0F5FF}
+.tbl tbody td{padding:11px 14px;vertical-align:middle}
+.tbl .actions{display:flex;gap:5px;flex-wrap:wrap}
+
+/* ════════════════════════════════════════════
+   BADGES
+════════════════════════════════════════════ */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.b-active{background:#D7F5E6;color:#1B6B4A}
+.b-left{background:#FFE5E5;color:#B82020}
+.b-transfer{background:#FFF3D0;color:#8B5E00}
+.b-present{background:#D7F5E6;color:#1B6B4A}
+.b-absent{background:#FFE5E5;color:#B82020}
+.b-leave{background:#FFF3D0;color:#8B5E00}
+.b-promoted{background:#EDE7F6;color:#6A1B9A}
+
+/* ════════════════════════════════════════════
+   FORMS
+════════════════════════════════════════════ */
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.fg input,.fg select,.fg textarea{
+  padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;
+  font-size:13.5px;color:var(--text);outline:none;
+  transition:border .2s,box-shadow .2s;background:var(--white);
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{
+  border-color:var(--navy3);box-shadow:0 0 0 3px rgba(30,58,110,.1);
+}
+.fg input[readonly]{background:var(--off);color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid .full{grid-column:1/-1}
+.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+
+/* ════════════════════════════════════════════
+   MODALS
+════════════════════════════════════════════ */
+.overlay{
+  display:none;position:fixed;inset:0;background:rgba(11,30,61,.6);
+  z-index:1000;align-items:center;justify-content:center;padding:16px;
+  backdrop-filter:blur(4px);
+}
+.overlay.open{display:flex}
+.modal{
+  background:var(--white);border-radius:var(--radius-lg);
+  width:660px;max-width:100%;max-height:90vh;overflow-y:auto;
+  box-shadow:var(--shadow-lg);animation:popIn .22s ease;
+}
+.modal.modal-sm{width:420px}
+@keyframes popIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-hd{
+  background:linear-gradient(135deg,var(--navy),var(--navy3));
+  color:#fff;padding:20px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:3px solid var(--gold);
+}
+.modal-hd h3{font-family:'Crimson Pro',serif;font-size:18px;font-weight:700}
+.modal-hd .mc{background:rgba(255,255,255,.15);border:none;color:#fff;width:30px;height:30px;border-radius:6px;font-size:18px;display:flex;align-items:center;justify-content:center}
+.modal-body{padding:24px}
+.modal-ft{padding:16px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px}
+
+/* ════════════════════════════════════════════
+   TOAST
+════════════════════════════════════════════ */
+#toast{
+  position:fixed;bottom:24px;right:24px;z-index:9999;
+  background:var(--navy);color:#fff;
+  padding:14px 20px;border-radius:12px;font-size:13.5px;font-weight:500;
+  display:flex;align-items:center;gap:10px;
+  transform:translateY(100px);opacity:0;transition:all .3s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 8px 32px rgba(0,0,0,.25);max-width:320px;
+}
+#toast.show{transform:translateY(0);opacity:1}
+#toast.t-ok{border-left:4px solid var(--emerald2)}
+#toast.t-err{border-left:4px solid var(--crimson)}
+
+/* ════════════════════════════════════════════
+   PHOTO UPLOAD
+════════════════════════════════════════════ */
+.photo-box{
+  width:100px;height:120px;border:2px dashed var(--border);border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .2s;background:var(--off);overflow:hidden;
+  position:relative;
+}
+.photo-box:hover{border-color:var(--navy3);background:var(--light)}
+.photo-box img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo-box .ph-label{font-size:10px;color:var(--muted);text-align:center;padding:4px;z-index:1}
+.photo-box .ph-icon{font-size:24px;margin-bottom:4px}
+
+/* ════════════════════════════════════════════
+   DROP ZONE
+════════════════════════════════════════════ */
+.dz{
+  border:2.5px dashed var(--navy3);border-radius:var(--radius);
+  padding:40px;text-align:center;cursor:pointer;transition:all .2s;
+  background:rgba(30,58,110,.03);
+}
+.dz:hover,.dz.over{background:rgba(30,58,110,.08);border-color:var(--navy)}
+.dz .dz-ico{font-size:44px;margin-bottom:12px}
+.dz p{color:var(--muted);font-size:13.5px}
+.dz strong{color:var(--navy)}
+
+/* ════════════════════════════════════════════
+   ATTENDANCE DAY BUTTONS
+════════════════════════════════════════════ */
+.att-btn{
+  width:32px;height:32px;border-radius:7px;border:1.5px solid var(--border);
+  background:var(--off);font-size:12px;font-weight:700;cursor:pointer;
+  transition:all .15s;font-family:'Karla',sans-serif;color:var(--muted);
+}
+.att-btn:hover{border-color:var(--navy3);color:var(--navy)}
+.att-btn.att-P{background:#D7F5E6;border-color:#1B6B4A;color:#1B6B4A}
+.att-btn.att-A{background:#FFE5E5;border-color:#B82020;color:#B82020}
+.att-btn.att-L{background:#FFF3D0;border-color:#8B5E00;color:#8B5E00}
+.att-btn.att-H{background:#E8E8E8;border-color:#888;color:#555}
+
+
+.att-grid-wrap{overflow-x:auto}
+.att-table{border-collapse:collapse;font-size:12px;width:100%}
+.att-table th{background:var(--navy);color:#fff;padding:9px 8px;text-align:center;font-size:11px;white-space:nowrap}
+.att-table th:first-child,.att-table th:nth-child(2){text-align:left;padding-left:12px}
+.att-table td{border:1px solid var(--border);padding:5px 4px;text-align:center;vertical-align:middle}
+.att-table tr:hover td{background:#f8faff}
+.att-cell{
+  width:28px;height:28px;border-radius:6px;border:1.5px solid var(--border);
+  font-size:11px;font-weight:700;cursor:pointer;transition:all .15s;
+  display:flex;align-items:center;justify-content:center;margin:auto;
+}
+.att-cell.P{background:#D7F5E6;border-color:#1B6B4A;color:#1B6B4A}
+.att-cell.A{background:#FFE5E5;border-color:#B82020;color:#B82020}
+.att-cell.L{background:#FFF3D0;border-color:#8B5E00;color:#8B5E00}
+.att-cell.H{background:#E8E8E8;border-color:#999;color:#666}
+
+/* ════════════════════════════════════════════
+   ID CARD PORTRAIT
+════════════════════════════════════════════ */
+.id-portrait{
+  width:3.375in;max-width:100%;
+  border:2.5px solid var(--gold);border-radius:14px;overflow:hidden;
+  box-shadow:0 8px 32px rgba(0,0,0,.2);font-family:'Karla',sans-serif;
+  background:#fff;
+}
+.id-top{
+  background:linear-gradient(160deg,var(--navy) 0%,var(--navy3) 60%,var(--emerald) 100%);
+  padding:18px 16px 14px;text-align:center;position:relative;
+}
+.id-top::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));
+}
+.id-school-seal{
+  width:52px;height:52px;background:rgba(255,255,255,.15);border-radius:50%;
+  margin:0 auto 8px;display:flex;align-items:center;justify-content:center;
+  font-size:26px;border:2px solid rgba(240,180,41,.5);
+}
+.id-school-name{color:#fff;font-family:'Crimson Pro',serif;font-size:12px;font-weight:700;line-height:1.4}
+.id-school-sub{color:rgba(240,180,41,.85);font-size:10px;margin-top:3px}
+.id-photo-wrap{
+  display:flex;justify-content:center;padding:16px 16px 8px;
+}
+.id-photo{
+  width:90px;height:110px;border:3px solid var(--gold);border-radius:10px;
+  object-fit:cover;background:var(--light);
+  display:flex;align-items:center;justify-content:center;font-size:36px;color:var(--muted);
+  overflow:hidden;
+}
+.id-photo img{width:100%;height:100%;object-fit:cover}
+.id-name-row{text-align:center;padding:4px 16px 10px}
+.id-name{font-family:'Crimson Pro',serif;font-size:17px;font-weight:900;color:var(--navy)}
+.id-class-row{
+  background:var(--navy);color:var(--gold2);text-align:center;
+  font-size:11px;font-weight:700;letter-spacing:1px;padding:5px;
+  text-transform:uppercase;
+}
+.id-details{padding:12px 16px;display:grid;grid-template-columns:1fr;gap:6px}
+.id-detail-row{display:flex;align-items:flex-start;gap:8px;font-size:11.5px}
+.id-detail-row .idk{color:var(--muted);font-weight:700;min-width:80px;text-transform:uppercase;font-size:10px;padding-top:1px}
+.id-detail-row .idv{color:var(--text);font-weight:600;flex:1}
+.id-bottom{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  padding:8px 16px;display:flex;justify-content:space-between;align-items:center;
+}
+.id-bottom .session-lbl{font-size:10px;font-weight:700;color:var(--navy)}
+.id-bottom .valid-lbl{font-size:9px;color:var(--navy);opacity:.7}
+.id-sig{border-top:1.5px solid var(--border);margin:0 16px;padding:8px 0;text-align:right}
+.id-sig-line{display:inline-block;width:110px;border-top:1.5px solid var(--text);margin-bottom:3px}
+.id-sig-label{font-size:9px;color:var(--muted);text-align:center;display:block}
+
+/* ════════════════════════════════════════════
+   RECEIPT
+════════════════════════════════════════════ */
+.receipt{
+  max-width:520px;margin:0 auto;border:2px dashed var(--border);
+  border-radius:var(--radius);padding:28px;background:#fff;
+}
+.rcp-head{text-align:center;margin-bottom:18px}
+.rcp-head h2{font-family:'Crimson Pro',serif;font-size:22px;color:var(--navy)}
+.rcp-head p{color:var(--muted);font-size:12px;margin-top:3px}
+.rcp-title{
+  background:var(--navy);color:#fff;text-align:center;
+  padding:8px;border-radius:7px;font-size:13px;font-weight:700;
+  letter-spacing:1.5px;margin-bottom:18px;
+}
+.rcp-divider{border:none;border-top:1px dashed var(--border);margin:12px 0}
+.rcp-row{display:flex;justify-content:space-between;padding:5px 0;font-size:13px}
+.rcp-row .k{color:var(--muted);font-weight:600}
+.rcp-row .v{color:var(--text);font-weight:700}
+.rcp-stamp{
+  margin:18px 0;text-align:center;padding:10px;
+  border:2.5px solid var(--emerald);color:var(--emerald);
+  border-radius:8px;font-weight:900;letter-spacing:2px;font-size:13px;
+}
+.rcp-sigs{display:flex;justify-content:space-between;margin-top:24px}
+.rcp-sig{text-align:center;font-size:11px;color:var(--muted)}
+.rcp-sig-line{width:130px;border-top:1.5px solid var(--border);margin:0 auto 5px}
+
+/* ════════════════════════════════════════════
+   PRINT STUDENT LIST
+════════════════════════════════════════════ */
+.print-card{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:10px 14px;border:1px solid var(--border);border-radius:10px;
+  background:#fff;margin:4px;font-size:12px;width:calc(50% - 10px);
+  vertical-align:top;
+}
+.print-photo{
+  width:50px;height:60px;border:1.5px solid var(--gold);border-radius:6px;
+  background:var(--light);display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;overflow:hidden;
+}
+.print-photo img{width:100%;height:100%;object-fit:cover}
+
+/* ════════════════════════════════════════════
+   MOBILE BOTTOM NAV
+════════════════════════════════════════════ */
+#bottom-nav{display:none}
+
+/* ════════════════════════════════════════════
+   SIDEBAR OVERLAY (MOBILE)
+════════════════════════════════════════════ */
+#sb-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:190;
+}
+
+/* ════════════════════════════════════════════
+   SEARCH RESULT HIGHLIGHT
+════════════════════════════════════════════ */
+.hl{background:rgba(200,148,10,.25);border-radius:3px;padding:0 2px}
+
+/* ════════════════════════════════════════════
+   ALERT
+════════════════════════════════════════════ */
+.alert{
+  padding:12px 16px;border-radius:9px;font-size:13px;
+  display:none;margin-bottom:16px;align-items:center;gap:8px;
+}
+.alert.show{display:flex}
+.alert-ok{background:#D7F5E6;color:#1B6B4A;border:1px solid #A8E0C4}
+.alert-err{background:#FFE5E5;color:#B82020;border:1px solid #F0B8B8}
+
+/* ════════════════════════════════════════════
+   PROMOTION SECTION
+════════════════════════════════════════════ */
+.class-promo-card{
+  border:2px solid var(--border);border-radius:var(--radius);padding:16px;
+  margin-bottom:12px;transition:border .2s;
+}
+.class-promo-card:hover{border-color:var(--navy3)}
+.class-promo-card.selected{border-color:var(--gold);background:rgba(200,148,10,.05)}
+
+/* ════════════════════════════════════════════
+   RESPONSIVE — TABLET
+════════════════════════════════════════════ */
+@media(max-width:1024px){
+  :root{--sidebar-w:220px}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ════════════════════════════════════════════
+   RESPONSIVE — MOBILE
+════════════════════════════════════════════ */
+@media(max-width:768px){
+  :root{--sidebar-w:260px}
+  #sidebar{transform:translateX(-100%)}
+  #sidebar.open{transform:translateX(0)}
+  #main{margin-left:0;padding-bottom:70px}
+  #hamburger{display:flex}
+  .tb-search{min-width:150px}
+  .stats-row{grid-template-columns:repeat(2,1fr);gap:12px}
+  .page{padding:16px}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .full{grid-column:1}
+  .pg-header{flex-direction:column}
+  .pg-actions{width:100%}
+  .tbl{font-size:12px}
+  .tbl thead th{padding:10px 8px}
+  .tbl tbody td{padding:8px}
+  .btn{padding:9px 14px;font-size:12.5px}
+  .modal{width:100%;max-height:95vh;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+  .overlay{align-items:flex-end;padding:0}
+  #bottom-nav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;
+    background:var(--white);border-top:1px solid var(--border);
+    z-index:150;box-shadow:0 -4px 20px rgba(0,0,0,.1);
+  }
+  .bn-item{
+    flex:1;display:flex;flex-direction:column;align-items:center;
+    padding:9px 4px 7px;cursor:pointer;transition:all .15s;
+    font-size:9.5px;color:var(--muted);font-weight:600;gap:3px;
+  }
+  .bn-item .bn-ico{font-size:20px}
+  .bn-item.active{color:var(--navy)}
+  .bn-item:active{background:var(--light)}
+}
+
+/* ════════════════════════════════════════════
+   PRINT STYLES
+════════════════════════════════════════════ */
+@media print{
+  #sidebar,#topbar,#bottom-nav,#sb-overlay,
+  .no-print,.pg-actions,.pg-header .btn,
+  .tb-search,.tbl .actions{display:none!important}
+  #main{margin-left:0!important}
+  .page{display:block!important;padding:0!important}
+  body{background:#fff!important}
+  .card{box-shadow:none!important;border:1px solid #ddd!important}
+  .overlay{display:none!important}
+  @page{size:A4;margin:1cm}
+  .print-break{page-break-after:always}
+  .id-portrait{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR OVERLAY (MOBILE) -->
+<div id="sb-overlay" onclick="closeSidebar()"></div>
+
+<!-- ═══════════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════════ -->
+<nav id="sidebar">
+  <div class="sb-brand">
+    <div class="sb-brand-icon">🏫</div>
+    <div class="sb-brand-text">
+      <div class="school">Govt Pilot HSS Larkana</div>
+      <div class="session">Academic Year 2026–27</div>
+    </div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Overview</div>
+    <div class="sb-item active" onclick="showPage('dashboard')">
+      <span class="sb-icon">📊</span> Dashboard
+    </div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Students</div>
+    <div class="sb-item" onclick="showPage('students')">
+      <span class="sb-icon">👥</span> All Students
+    </div>
+    <div class="sb-item" onclick="showPage('add')">
+      <span class="sb-icon">➕</span> Add Student
+    </div>
+    <div class="sb-item" onclick="showPage('id-cards')">
+      <span class="sb-icon">🪪</span> ID Cards
+    </div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Academics</div>
+    <div class="sb-item" onclick="showPage('attendance')">
+      <span class="sb-icon">📅</span> Attendance
+    </div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Management</div>
+    <div class="sb-item" onclick="showPage('transfer')">
+      <span class="sb-icon">🔄</span> Transfer Student
+    </div>
+    <div class="sb-item" onclick="showPage('promotion')">
+      <span class="sb-icon">🎓</span> Class Promotion
+    </div>
+    <div class="sb-item" onclick="showPage('import')">
+      <span class="sb-icon">📥</span> Import Excel
+    </div>
+  </div>
+
+  <div class="sb-section" style="margin-top:auto;padding-top:10px">
+    <div class="sb-item" onclick="printAllStudents()">
+      <span class="sb-icon">🖨️</span> Print List
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     MAIN
+═══════════════════════════════════════════ -->
+<div id="main">
+
+  <!-- TOPBAR -->
+  <div id="topbar">
+    <div class="tb-left">
+      <button id="hamburger" onclick="toggleSidebar()">☰</button>
+      <div id="topbar-title">Dashboard</div>
+    </div>
+    <div class="tb-search">
+      <span style="color:var(--muted);font-size:15px">🔍</span>
+      <input type="text" id="gsearch" placeholder="Search name or GR No…" oninput="globalSearch(this.value)">
+    </div>
+    <div class="tb-right no-print">
+      <div class="tb-badge" id="tb-badge">0 Students</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PAGE: DASHBOARD
+  ══════════════════════════════ -->
+  <div class="page active" id="page-dashboard">
+    <div class="pg-header">
+      <div class="pg-header-text">
+        <h2>School Dashboard</h2>
+        <p>Govt Pilot Higher Secondary School Larkana — Academic Year 2026–27</p>
+      </div>
+      <div class="pg-actions">
+        <button class="btn btn-navy" onclick="showPage('add')">➕ Add Student</button>
+      </div>
+    </div>
+
+    <div class="stats-row" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat s-navy" style="cursor:pointer" onclick="filterDash('all')">
+        <div class="lbl">Total Enrolled</div>
+        <div class="val" id="st-total">0</div>
+        <div class="sub">All students</div>
+        <div class="ico">👥</div>
+      </div>
+      <div class="stat s-green" style="cursor:pointer" onclick="filterDash('Active')">
+        <div class="lbl">Active Students</div>
+        <div class="val" id="st-active">0</div>
+        <div class="sub">Currently studying</div>
+        <div class="ico">✅</div>
+      </div>
+      <div class="stat" style="--c1:#1565C0;--c2:#1976D2;cursor:pointer" onclick="filterDash('New Student')">
+        <div class="lbl">New Students</div>
+        <div class="val" id="st-newstu">0</div>
+        <div class="sub">New admissions</div>
+        <div class="ico">🆕</div>
+      </div>
+      <div class="stat" style="--c1:#6A1B9A;--c2:#8E24AA;cursor:pointer" onclick="filterDash('Promoted')">
+        <div class="lbl">Promoted</div>
+        <div class="val" id="st-promoted">0</div>
+        <div class="sub">Promoted students</div>
+        <div class="ico">🎓</div>
+      </div>
+      <div class="stat s-red" style="cursor:pointer" onclick="filterDash('Transferred')">
+        <div class="lbl">Transferred</div>
+        <div class="val" id="st-transfer">0</div>
+        <div class="sub">Transferred students</div>
+        <div class="ico">🔄</div>
+      </div>
+      <div class="stat s-gold" style="cursor:pointer" onclick="filterDash('month')">
+        <div class="lbl">New This Month</div>
+        <div class="val" id="st-newmonth">0</div>
+        <div class="sub">Admitted this month</div>
+        <div class="ico">📅</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>📋 Recent Admissions</h3>
+        <button class="btn btn-gold btn-sm" onclick="showPage('students')">View All →</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr>
+            <th>#</th><th>GR No</th><th>Name</th><th>Class</th>
+            <th>Contact</th><th>Status</th><th>Admitted</th>
+          </tr></thead>
+          <tbody id="dash-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PAGE: STUDENTS LIST
+  ══════════════════════════════ -->
+  <div class="page" id="page-students">
+    <div class="pg-header">
+      <div class="pg-header-text">
+        <h2>Students List</h2>
+        <p id="stud-count-lbl">All enrolled students</p>
+      </div>
+      <div class="pg-actions">
+        <button class="btn btn-navy" onclick="showPage('add')">➕ Add</button>
+        <button class="btn btn-gold" onclick="openModal('m-setclass')" title="Set same class for all students">🏷️ Set Class</button>
+        <button class="btn btn-red" onclick="openModal('m-reset')" title="Reset / Clear all data">🔄 Reset</button>
+        <button class="btn btn-green no-print" onclick="printAllStudents()">🖨️ Print</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body" style="padding:14px 18px 12px">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <input type="text" id="stud-search" placeholder="🔍 Search by Name or GR No…"
+            style="flex:1;min-width:180px;padding:9px 13px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;outline:none"
+            oninput="renderStudents()">
+          <select id="stud-filter-class" onchange="renderStudents()"
+            style="padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;outline:none;background:#fff">
+            <option value="">All Classes</option>
+          </select>
+          <select id="stud-filter-status" onchange="renderStudents()"
+            style="padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;outline:none;background:#fff">
+            <option value="">All Status</option>
+            <option value="Active">Active</option>
+            <option value="New Student">New Student</option>
+            <option value="Promoted">Promoted</option>
+            <option value="Transferred">Transferred</option>
+            <option value="Left">Left</option>
+          </select>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr>
+            <th>#</th><th>Photo</th><th>GR No</th><th>Name</th>
+            <th>DOB</th><th>CNIC/B.Form</th><th>Contact</th>
+            <th>Class</th><th>Admitted</th><th>Status</th>
+            <th class="no-print">Actions</th>
+          </tr></thead>
+          <tbody id="stud-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PAGE: ADD STUDENT
+  ══════════════════════════════ -->
+  <div class="page" id="page-add">
+    <div class="pg-header">
+      <div class="pg-header-text">
+        <h2>Add New Student</h2>
+        <p>Fill in student details carefully</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>📝 Student Registration Form</h3></div>
+      <div class="card-body">
+        <div id="add-alert" class="alert"></div>
+        <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:20px">
+          <div>
+            <div class="fg" style="margin-bottom:6px"><label>Student Photo</label></div>
+            <div class="photo-box" id="add-photo-box" onclick="document.getElementById('add-photo-inp').click()" style="width:100px;height:120px">
+              <div class="ph-icon">📷</div>
+              <div class="ph-label">Click to upload</div>
+            </div>
+            <input type="file" id="add-photo-inp" accept="image/*" style="display:none" onchange="previewPhoto(this,'add-photo-box','add-photo-data')">
+            <input type="hidden" id="add-photo-data">
+          </div>
+          <div style="flex:1;min-width:240px">
+            <div class="form-grid">
+              <div class="fg"><label>GR Number *</label><input type="text" id="f-gr" placeholder="e.g. 1234"></div>
+              <div class="fg"><label>Full Name *</label><input type="text" id="f-name" placeholder="Student Full Name"></div>
+              <div class="fg"><label>Father's Name</label><input type="text" id="f-father" placeholder="Father's Full Name"></div>
+              <div class="fg"><label>Date of Birth</label>
+                <input type="date" id="f-dob" onchange="calcAge('f-dob','f-age')">
+              </div>
+              <div class="fg"><label>Age (Auto)</label>
+                <input type="text" id="f-age" readonly placeholder="Auto calculated" style="background:var(--off);color:var(--navy);font-weight:700">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="fg"><label>CNIC / B.Form No</label><input type="text" id="f-cnic" placeholder="42301-1234567-1"></div>
+          <div class="fg"><label>Contact Number</label><input type="text" id="f-contact" placeholder="0300-1234567"></div>
+          <div class="fg"><label>Class / Section</label><input type="text" id="f-class" placeholder="e.g. VI-A"></div>
+          <div class="fg"><label>Admission Date</label><input type="date" id="f-admit"></div>
+          <div class="fg"><label>Status</label>
+            <select id="f-status">
+              <option value="Active">Active</option>
+              <option value="New Student">New Student</option>
+              <option value="Left">Left</option>
+              <option value="Transferred">Transferred</option>
+            </select>
+          </div>
+          <div class="fg"><label>Address</label><input type="text" id="f-address" placeholder="Student Address"></div>
+          <div class="fg full"><label>Remarks</label><textarea id="f-remarks" rows="2" placeholder="Any additional remarks…"></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-ghost" onclick="clearAddForm()">🗑 Clear</button>
+          <button class="btn btn-navy" onclick="saveStudent()">✅ Save Student</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PAGE: ID CARDS
+  ══════════════════════════════ -->
+  <div class="page" id="page-id-cards">
+    <div class="pg-header">
+      <div class="pg-header-text">
+        <h2>Student ID Cards</h2>
+        <p>Generate portrait ID cards for students</p>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-body">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+          <input type="text" id="id-search" placeholder="🔍 Search student by name or GR No…"
+            style="flex:1;min-width:200px;padding:10px 14px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;outline:none"
+            oninput="searchIDStudents(this.value)">
+          <select id="id-class-filter" onchange="searchIDStudents(document.getElementById('id-search').value)"
+            style="padding:10px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;background:#fff;outline:none">
+            <option value="">All Classes</option>
+          </select>
+          <button class="btn btn-green" onclick="printAllIDCards()">🖨️ Print All IDs</button>
+        </div>
+        <div id="id-results" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      </div>
+    </div>
+    <div id="id-preview-section" style="display:none">
+      <div class="pg-header">
+        <div class="pg-header-text"><h2>ID Card Preview</h2></div>
+        <div class="pg-actions">
+          <button class="btn btn-navy no-print" onclick="printIDCard()">🖨️ Print This Card</button>
+        </div>
+      </div>
+      <div id="id-card-wrap" style="display:flex;justify-content:center;padding:10px 0"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PAGE: ATTENDANCE
+  ══════════════════════════════ -->
+  <div class="page" id="page-attendance">
+    <div class="pg-header">
+      <div class="pg-header-text">
+        <h2>Attendance Register</h2>
+        <p>Daily attendance and monthly report</p>
+      </div>
+      <div class="pg-actions no-print">
+        <button class="btn btn-green" onclick="printAttendance()">🖨️ Print Monthly Report</button>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div style="display:flex;gap:0;margin-bottom:18px;background:var(--white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;width:fit-content;box-shadow:var(--shadow)" class="no-print">
+      <button id="att-tab-daily" onclick="switchAttTab('daily')"
+        style="padding:11px 22px;border:none;font-size:13.5px;font-weight:700;cursor:pointer;font-family:'Karla',sans-serif;background:var(--navy);color:#fff;transition:all .2s">
+        📅 Daily Attendance
+      </button>
+      <button id="att-tab-monthly" onclick="switchAttTab('monthly')"
+        style="padding:11px 22px;border:none;font-size:13.5px;font-weight:700;cursor:pointer;font-family:'Karla',sans-serif;background:transparent;color:var(--muted);transition:all .2s">
+        📊 Monthly Report
+      </button>
+    </div>
+
+    <!-- DAILY PANEL -->
+    <div id="att-daily-panel">
+      <div class="card" style="margin-bottom:18px">
+        <div class="card-body" style="padding:16px 20px">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+            <div class="fg" style="flex:none">
+              <label>Class *</label>
+              <select id="att-day-class"
+                style="padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;font-size:14px;outline:none;background:#fff;min-width:130px">
+                <option value="">-- Select Class --</option>
+              </select>
+            </div>
+            <div class="fg" style="flex:none">
+              <label>Date (Din) *</label>
+              <input type="date" id="att-date"
+                style="padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;font-size:14px;outline:none;min-width:170px">
+            </div>
+            <button class="btn btn-navy" style="margin-bottom:2px" onclick="loadDailyAttendance()">📋 Load Students</button>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto">
+              <span class="badge b-present">P = Present</span>
+              <span class="badge b-absent">A = Absent</span>
+              <span class="badge b-leave">L = Leave</span>
+              <span class="badge" style="background:#E8E8E8;color:#555">H = Holiday</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="att-daily-card" style="display:none">
+        <div class="card-head">
+          <h3 id="att-daily-title">Daily Attendance</h3>
+          <div style="display:flex;gap:8px" class="no-print">
+            <button class="btn btn-green btn-sm" onclick="markDailyAll('P')">✅ All Present</button>
+            <button class="btn btn-ghost btn-sm" onclick="markDailyAll('A')">❌ All Absent</button>
+            <button class="btn btn-ghost btn-sm" onclick="markDailyAll('H')">🔕 Holiday</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl" id="att-daily-table">
+            <thead>
+              <tr>
+                <th style="width:44px">#</th>
+                <th>Photo</th>
+                <th>GR No</th>
+                <th>Student Name</th>
+                <th style="text-align:center;width:140px">Attendance</th>
+                <th>Remarks</th>
+              </tr>
+            </thead>
+            <tbody id="att-daily-tbody"></tbody>
+          </table>
+        </div>
+        <div class="card-body no-print" style="padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center">
+          <button class="btn btn-navy" onclick="saveDailyAttendance()">💾 Save Attendance</button>
+          <span id="att-daily-count" style="font-size:13px;color:var(--muted)"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MONTHLY PANEL -->
+    <div id="att-monthly-panel" style="display:none">
+      <div class="card" style="margin-bottom:18px">
+        <div class="card-body" style="padding:16px 20px">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+            <div class="fg" style="flex:none">
+              <label>Month &amp; Year *</label>
+              <input type="month" id="att-month"
+                style="padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;font-size:14px;outline:none">
+            </div>
+            <button class="btn btn-navy" style="margin-bottom:2px" onclick="loadMonthlyReport()">📊 Load Report</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="att-monthly-card" style="display:none">
+        <div class="card-head">
+          <h3 id="att-monthly-title">Monthly Attendance Report</h3>
+          <div style="display:flex;gap:8px" class="no-print">
+            <button class="btn btn-gold btn-sm" onclick="printMonthlyAttendance()">🖨️ Print Attendance</button>
+            <button class="btn btn-navy btn-sm" onclick="printMonthlyStudentDetails()">📋 Print Details</button>
+          </div>
+        </div>
+        <div class="att-grid-wrap">
+          <table class="att-table">
+            <thead id="att-monthly-thead"></thead>
+            <tbody id="att-monthly-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PAGE: TRANSFER INDIVIDUAL
+  ══════════════════════════════ -->
+  <div class="page" id="page-transfer">
+    <div class="pg-header">
+      <div class="pg-header-text">
+        <h2>Transfer Student</h2>
+        <p>Transfer individual student and generate receipt</p>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-head"><h3>🔄 Individual Transfer</h3></div>
+      <div class="card-body">
+        <div id="tr-alert" class="alert"></div>
+        <div class="form-grid">
+          <div class="fg">
+            <label>Search Student</label>
+            <input type="text" id="tr-search" placeholder="Name or GR No…" oninput="searchTransferStudent(this.value)">
+          </div>
+          <div class="fg">
+            <label>Selected Student</label>
+            <input type="text" id="tr-selected" readonly>
+          </div>
+          <div class="fg">
+            <label>Current Class</label>
+            <input type="text" id="tr-from" readonly>
+          </div>
+          <div class="fg">
+            <label>Transfer To Class *</label>
+            <input type="text" id="tr-to" placeholder="e.g. VII-A">
+          </div>
+          <div class="fg">
+            <label>Transfer Date *</label>
+            <input type="date" id="tr-date">
+          </div>
+          <div class="fg">
+            <label>Reason / Remarks</label>
+            <input type="text" id="tr-reason" placeholder="Reason for transfer">
+          </div>
+        </div>
+        <div id="tr-results" style="margin-top:10px"></div>
+        <div class="form-actions">
+          <button class="btn btn-navy" onclick="doTransfer()">🔄 Transfer & Generate Receipt</button>
+        </div>
+      </div>
+    </div>
+    <div id="receipt-sec" style="display:none">
+      <div class="pg-header">
+        <div class="pg-header-text"><h2>Transfer Receipt</h2></div>
+        <div class="pg-actions">
+          <button class="btn btn-navy no-print" onclick="printReceipt()">🖨️ Print Receipt</button>
+        </div>
+      </div>
+      <div id="receipt-box"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PAGE: CLASS PROMOTION
+  ══════════════════════════════ -->
+  <div class="page" id="page-promotion">
+    <div class="pg-header">
+      <div class="pg-header-text">
+        <h2>Class Promotion</h2>
+        <p>Promote entire class to next class — e.g. VI → VII → VIII → New List</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-head"><h3>🎓 Bulk Class Promotion</h3></div>
+      <div class="card-body">
+        <div id="promo-alert" class="alert"></div>
+        <div style="background:rgba(200,148,10,.08);border:1.5px solid rgba(200,148,10,.3);border-radius:10px;padding:14px;margin-bottom:18px;font-size:13px">
+          <strong>📌 How it works:</strong> Select a class, choose the destination class. All active students move to the new class. 
+          If promoting from highest class (e.g. VIII), students are marked as "Graduated" and added to the Alumni/Graduated list.
+        </div>
+        <div class="form-grid">
+          <div class="fg">
+            <label>From Class (Source) *</label>
+            <select id="promo-from" onchange="loadPromoStudents()"
+              style="padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;background:#fff;outline:none">
+              <option value="">Select Class</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>To Class (Destination) *</label>
+            <input type="text" id="promo-to" placeholder="e.g. VII-A or New List">
+          </div>
+          <div class="fg">
+            <label>Promotion Date *</label>
+            <input type="date" id="promo-date">
+          </div>
+          <div class="fg">
+            <label>Academic Year</label>
+            <input type="text" id="promo-year" value="2026–27" placeholder="2026–27">
+          </div>
+        </div>
+        <div id="promo-students-preview" style="margin-top:18px;display:none">
+          <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:10px" id="promo-count-lbl"></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>#</th><th>GR No</th><th>Name</th><th>Current Class</th><th>Status</th></tr></thead>
+              <tbody id="promo-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-ghost" onclick="loadPromoStudents()">🔄 Refresh Preview</button>
+          <button class="btn btn-gold" onclick="doPromotion()">🎓 Promote All Students</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMOTION HISTORY / GRADUATED LIST -->
+    <div class="card">
+      <div class="card-head">
+        <h3>📜 Promotion History & Graduated Students</h3>
+        <button class="btn btn-gold btn-sm no-print" onclick="printGraduated()">🖨️ Print</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr>
+            <th>#</th><th>GR No</th><th>Name</th><th>From Class</th>
+            <th>To Class</th><th>Date</th><th>Acad. Year</th>
+          </tr></thead>
+          <tbody id="promo-hist-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PAGE: IMPORT EXCEL
+  ══════════════════════════════ -->
+  <div class="page" id="page-import">
+    <div class="pg-header">
+      <div class="pg-header-text">
+        <h2>Import Excel File</h2>
+        <p>Bulk import students from Excel</p>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-head"><h3>📥 Upload Excel File</h3></div>
+      <div class="card-body">
+        <div id="imp-alert" class="alert"></div>
+        <div class="dz" id="imp-dz"
+          onclick="document.getElementById('imp-file').click()"
+          ondragover="event.preventDefault();this.classList.add('over')"
+          ondragleave="this.classList.remove('over')"
+          ondrop="handleFileDrop(event)">
+          <div class="dz-ico">📊</div>
+          <p><strong>Click to browse</strong> or drag & drop your Excel file here</p>
+          <p style="margin-top:8px;font-size:12px;color:var(--muted)">Supports .xlsx · .xls — Required columns: GR No, Name</p>
+          <input type="file" id="imp-file" accept=".xlsx,.xls" style="display:none" onchange="readExcel(this.files[0])">
+        </div>
+        <div id="imp-preview" style="margin-top:20px;display:none">
+          <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:10px" id="imp-preview-title"></div>
+          <div class="tbl-wrap" id="imp-tbl-wrap"></div>
+          <div class="form-actions">
+            <button class="btn btn-ghost" onclick="cancelImport()">❌ Cancel</button>
+            <button class="btn btn-green" onclick="confirmImport()">✅ Import All</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>📋 Expected Excel Format</h3></div>
+      <div class="card-body">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Your Excel file should match this format (header row 3, data from row 4):</p>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Col</th><th>Field</th><th>Required</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td>S.No</td><td>—</td><td>1, 2, 3</td></tr>
+              <tr><td>B</td><td>GR No</td><td><span class="badge b-active">Required</span></td><td>1234</td></tr>
+              <tr><td>C</td><td>Name of Students</td><td><span class="badge b-active">Required</span></td><td>Ali Ahmed</td></tr>
+              <tr><td>D</td><td>Date of Birth</td><td>Optional</td><td>2005-03-15</td></tr>
+              <tr><td>E</td><td>CNIC / B.FORM</td><td>Optional</td><td>42301-1234567-1</td></tr>
+              <tr><td>F</td><td>CONTACT</td><td>Optional</td><td>0300-1234567</td></tr>
+              <tr><td>G</td><td>Admission Date</td><td>Optional</td><td>2024-04-01</td></tr>
+              <tr><td>H</td><td>Status</td><td>Optional</td><td>Active</td></tr>
+              <tr><td>I</td><td>Leaving / Transfer Date</td><td>Optional</td><td></td></tr>
+              <tr><td>J</td><td>Remarks</td><td>Optional</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- BOTTOM NAV (MOBILE) -->
+<div id="bottom-nav">
+  <div class="bn-item active" onclick="showPage('dashboard')"><span class="bn-ico">📊</span>Home</div>
+  <div class="bn-item" onclick="showPage('students')"><span class="bn-ico">👥</span>Students</div>
+  <div class="bn-item" onclick="showPage('add')"><span class="bn-ico">➕</span>Add</div>
+  <div class="bn-item" onclick="showPage('attendance')"><span class="bn-ico">📅</span>Attendance</div>
+  <div class="bn-item" onclick="showPage('promotion')"><span class="bn-ico">🎓</span>Promote</div>
+</div>
+
+<!-- SET CLASS MODAL -->
+<div class="overlay" id="m-setclass">
+  <div class="modal modal-sm">
+    <div class="modal-hd">
+      <h3>🏷️ Set Class for All Students</h3>
+      <button class="mc" onclick="closeModal('m-setclass')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6">
+        This class will be assigned to the selected students only.<br>
+        <span style="color:var(--crimson);font-weight:600">⚠️ Transferred students will not be affected.</span>
+      </p>
+      <div class="fg" style="margin-bottom:14px">
+        <label>Class Name *</label>
+        <input type="text" id="sc-class" placeholder="e.g. VII-B" style="font-size:15px;font-weight:600">
+      </div>
+      <div style="display:flex;gap:8px">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px">
+          <input type="radio" name="sc-mode" value="blank" checked> Only students with no class set
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px">
+          <input type="radio" name="sc-mode" value="all"> All active students
+        </label>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" onclick="closeModal('m-setclass')">Cancel</button>
+      <button class="btn btn-gold" onclick="doSetClass()">✅ Apply Class</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESET MODAL -->
+<div class="overlay" id="m-reset">
+  <div class="modal modal-sm">
+    <div class="modal-hd" style="background:linear-gradient(135deg,#8B1010,var(--crimson))">
+      <h3>⚠️ Reset All Data</h3>
+      <button class="mc" onclick="closeModal('m-reset')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:#FFE5E5;border:1.5px solid #F0B8B8;border-radius:9px;padding:14px;margin-bottom:14px">
+        <p style="font-size:13.5px;color:#B82020;font-weight:700;margin-bottom:6px">⚠️ Warning! This action cannot be undone!</p>
+        <p style="font-size:13px;color:var(--text);line-height:1.6">All student data, attendance and promotion history will be <strong>permanently deleted</strong>.<br>Are you sure you want to continue?</p>
+      </div>
+      <p style="font-size:12px;color:var(--muted)">Type <strong>RESET</strong> below to confirm:</p>
+      <input type="text" id="reset-confirm-input" placeholder="Type RESET here"
+        style="margin-top:8px;width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;font-size:14px;font-weight:700;outline:none;letter-spacing:2px;text-transform:uppercase">
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" onclick="closeModal('m-reset')">Cancel</button>
+      <button class="btn btn-red" onclick="doReset()">🗑 Reset All Data</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"><span id="toast-msg"></span></div>
+
+<!-- ═══ MODALS ═══ -->
+
+<!-- EDIT MODAL -->
+<div class="overlay" id="m-edit">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3>✏️ Edit Student</h3>
+      <button class="mc" onclick="closeModal('m-edit')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="e-id">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px">
+        <div>
+          <div class="fg" style="margin-bottom:6px"><label>Photo</label></div>
+          <div class="photo-box" id="e-photo-box" onclick="document.getElementById('e-photo-inp').click()">
+            <div class="ph-icon">📷</div>
+            <div class="ph-label">Click to change</div>
+          </div>
+          <input type="file" id="e-photo-inp" accept="image/*" style="display:none" onchange="previewPhoto(this,'e-photo-box','e-photo-data')">
+          <input type="hidden" id="e-photo-data">
+        </div>
+        <div style="flex:1;min-width:200px">
+          <div class="form-grid">
+            <div class="fg"><label>GR No</label><input type="text" id="e-gr"></div>
+            <div class="fg"><label>Full Name</label><input type="text" id="e-name"></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="fg"><label>Father's Name</label><input type="text" id="e-father"></div>
+        <div class="fg"><label>Date of Birth</label><input type="date" id="e-dob" onchange="calcAge('e-dob','e-age')"></div>
+        <div class="fg"><label>Age (Auto)</label><input type="text" id="e-age" readonly style="background:var(--off);color:var(--navy);font-weight:700"></div>
+        <div class="fg"><label>CNIC / B.Form</label><input type="text" id="e-cnic"></div>
+        <div class="fg"><label>Contact</label><input type="text" id="e-contact"></div>
+        <div class="fg"><label>Class</label><input type="text" id="e-class"></div>
+        <div class="fg"><label>Admission Date</label><input type="date" id="e-admit"></div>
+        <div class="fg"><label>Address</label><input type="text" id="e-address"></div>
+        <div class="fg"><label>Status</label>
+          <select id="e-status">
+            <option value="Active">Active</option>
+            <option value="New Student">New Student</option>
+            <option value="Left">Left</option>
+            <option value="Transferred">Transferred</option>
+            <option value="Graduated">Graduated</option>
+          </select>
+        </div>
+        <div class="fg full"><label>Remarks</label><textarea id="e-remarks" rows="2"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" onclick="closeModal('m-edit')">Cancel</button>
+      <button class="btn btn-navy" onclick="saveEdit()">💾 Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- SINGLE PRINT MODAL -->
+<div class="overlay" id="m-print">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3>🖨️ Student Detail Sheet</h3>
+      <button class="mc" onclick="closeModal('m-print')">✕</button>
+    </div>
+    <div class="modal-body" id="m-print-body"></div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" onclick="closeModal('m-print')">Close</button>
+      <button class="btn btn-navy" onclick="window.print()">🖨️ Print</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="overlay" id="m-delete">
+  <div class="modal modal-sm">
+    <div class="modal-hd" style="background:linear-gradient(135deg,#8B1010,var(--crimson))">
+      <h3>⚠️ Confirm Delete</h3>
+      <button class="mc" onclick="closeModal('m-delete')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:14px;line-height:1.6">Are you sure you want to delete <strong id="del-name"></strong>?<br><span style="color:var(--crimson)">This action cannot be undone.</span></p>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" onclick="closeModal('m-delete')">Cancel</button>
+      <button class="btn btn-red" onclick="confirmDelete()">🗑 Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+// ────────────────────────────────────────────
+// STATE
+// ────────────────────────────────────────────
+let students = JSON.parse(localStorage.getItem('gphss_s')||'[]');
+let attendance = JSON.parse(localStorage.getItem('gphss_a')||'{}');
+let promotions = JSON.parse(localStorage.getItem('gphss_p')||'[]');
+let importBuf = [];
+let delTarget = null;
+let trTarget = null;
+
+const SCHOOL = 'Govt Pilot Higher Secondary School Larkana';
+const SESSION = '2026–27';       // kept for code compatibility
+const ACADEMIC_YEAR = '2026–27'; // used for display
+
+function save(){
+  localStorage.setItem('gphss_s',JSON.stringify(students));
+  localStorage.setItem('gphss_a',JSON.stringify(attendance));
+  localStorage.setItem('gphss_p',JSON.stringify(promotions));
+  updateClassDropdowns();
+  document.getElementById('tb-badge').textContent = students.length+' Students';
+}
+
+function nextId(){
+  return students.length ? Math.max(...students.map(s=>s.id||0))+1 : 1;
+}
+
+function getClasses(){
+  const cls = [...new Set(students.map(s=>s.cls).filter(Boolean))].sort();
+  return cls;
+}
+
+function updateClassDropdowns(){
+  const classes = getClasses();
+  const dds = ['stud-filter-class','id-class-filter','promo-from','att-day-class'];
+  dds.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    const cur = el.value;
+    el.innerHTML='<option value="">'+
+      (id==='att-class'?'Select Class':id==='promo-from'?'Select Class':'All Classes')+
+      '</option>';
+    classes.forEach(c=>el.innerHTML+=`<option value="${c}" ${c===cur?'selected':''}>${c}</option>`);
+  });
+}
+
+// ────────────────────────────────────────────
+// NAVIGATION
+// ────────────────────────────────────────────
+const pgTitles = {
+  dashboard:'Dashboard', students:'Students List', add:'Add Student',
+  'id-cards':'ID Cards', attendance:'Attendance', transfer:'Transfer Student',
+  promotion:'Class Promotion', import:'Import Excel'
+};
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.bn-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id)?.classList.add('active');
+  document.querySelector(`.sb-item[onclick*="'${id}'"]`)?.classList.add('active');
+  document.querySelector(`.bn-item[onclick*="'${id}'"]`)?.classList.add('active');
+  document.getElementById('topbar-title').textContent = pgTitles[id]||id;
+  closeSidebar();
+  if(id==='dashboard') refreshDash();
+  if(id==='students') renderStudents();
+  if(id==='id-cards') initIDPage();
+  if(id==='promotion') initPromoPage();
+  if(id==='attendance') initAttPage();
+}
+
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sb-overlay').style.display =
+    document.getElementById('sidebar').classList.contains('open') ? 'block' : 'none';
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sb-overlay').style.display='none';
+}
+
+// ────────────────────────────────────────────
+// DASHBOARD
+// ────────────────────────────────────────────
+function refreshDash(){
+  const now = new Date();
+  document.getElementById('st-total').textContent = students.length;
+  document.getElementById('st-active').textContent = students.filter(s=>s.status==='Active').length;
+  document.getElementById('st-newstu').textContent = students.filter(s=>s.status==='New Student').length;
+  document.getElementById('st-promoted').textContent = students.filter(s=>s.status==='Promoted').length;
+  document.getElementById('st-transfer').textContent = students.filter(s=>s.status==='Transferred'||s.status==='Left').length;
+  document.getElementById('st-newmonth').textContent = students.filter(s=>{
+    if(!s.admitDate) return false;
+    const d=new Date(s.admitDate);
+    return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
+  }).length;
+
+  const recent = [...students].reverse().slice(0,10);
+  document.getElementById('dash-tbody').innerHTML = recent.map((s,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td><b>${s.gr||'—'}</b></td>
+      <td><div style="display:flex;align-items:center;gap:8px">
+        ${s.photo?`<img src="${s.photo}" style="width:30px;height:36px;object-fit:cover;border-radius:5px;border:1px solid var(--border)">`:
+        '<div style="width:30px;height:36px;background:var(--light);border-radius:5px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px">👤</div>'}
+        <b>${s.name}</b>
+      </div></td>
+      <td>${s.cls||'—'}</td>
+      <td>${s.contact||'—'}</td>
+      <td><span class="badge ${statusBadge(s.status)}">${s.status}</span></td>
+      <td>${displayDate(s.admitDate)}</td>
+    </tr>`).join('') || '<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--muted)">No students yet</td></tr>';
+}
+
+function statusBadge(st){
+  if(st==='Active'||st==='New Student') return 'b-active';
+  if(st==='Left') return 'b-left';
+  if(st==='Promoted') return 'b-promoted';
+  if(st==='Transferred') return 'b-transfer';
+  return 'b-transfer';
+}
+
+function filterDash(type){
+  showPage('students');
+  const sel=document.getElementById('stud-filter-status');
+  if(type==='all'||type==='month'){sel.value='';} 
+  else sel.value=type;
+  document.getElementById('stud-search').value='';
+  document.getElementById('stud-filter-class').value='';
+  renderStudents();
+}
+
+// ────────────────────────────────────────────
+// STUDENTS LIST
+// ────────────────────────────────────────────
+function renderStudents(){
+  const q = (document.getElementById('stud-search')?.value||'').toLowerCase().trim();
+  const filterCls = document.getElementById('stud-filter-class')?.value||'';
+  const filterSt = document.getElementById('stud-filter-status')?.value||'';
+  let arr = students;
+  if(q) arr = arr.filter(s=>s.name?.toLowerCase().includes(q)||String(s.gr||'').includes(q));
+  if(filterCls) arr = arr.filter(s=>s.cls===filterCls);
+  if(filterSt) arr = arr.filter(s=>s.status===filterSt);
+  document.getElementById('stud-count-lbl').textContent = `${arr.length} students found`;
+  const tbody = document.getElementById('stud-tbody');
+  if(!arr.length){
+    tbody.innerHTML='<tr><td colspan="11" style="text-align:center;padding:30px;color:var(--muted)">No students found</td></tr>';
+    return;
+  }
+  tbody.innerHTML = arr.map((s,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td>
+        ${s.photo
+          ?`<img src="${s.photo}" style="width:36px;height:44px;object-fit:cover;border-radius:6px;border:1.5px solid var(--gold)">`
+          :`<div style="width:36px;height:44px;background:var(--light);border-radius:6px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px">👤</div>`}
+      </td>
+      <td><b style="color:var(--navy)">${s.gr||'—'}</b></td>
+      <td><b>${s.name}</b>${s.father?`<div style="font-size:11px;color:var(--muted)">S/o ${s.father}</div>`:''}</td>
+      <td>${displayDate(s.dob)}</td>
+      <td style="font-size:12px">${s.cnic||'—'}</td>
+      <td>${s.contact||'—'}</td>
+      <td><span style="background:var(--light);border-radius:5px;padding:3px 8px;font-size:12px;font-weight:600">${s.cls||'—'}</span></td>
+      <td>${displayDate(s.admitDate)}</td>
+      <td><span class="badge ${statusBadge(s.status)}">${s.status}</span></td>
+      <td class="no-print"><div class="actions">
+        <button class="btn btn-ghost btn-xs" title="Edit" onclick="openEdit(${s.id})">✏️ Edit</button>
+        <button class="btn btn-navy btn-xs" title="Print" onclick="printStudent(${s.id})">🖨️</button>
+        <button class="btn btn-gold btn-xs" title="ID Card" onclick="showIDCard(${s.id})">🪪</button>
+        <button class="btn btn-red btn-xs" title="Delete" onclick="openDelete(${s.id})">🗑</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function globalSearch(q){
+  if(!q) return;
+  showPage('students');
+  document.getElementById('stud-search').value=q;
+  renderStudents();
+}
+
+// ────────────────────────────────────────────
+// ADD STUDENT
+// ────────────────────────────────────────────
+function saveStudent(){
+  const gr = document.getElementById('f-gr').value.trim();
+  const name = document.getElementById('f-name').value.trim();
+  if(!gr||!name){showAlert('add-alert','err','GR Number and Name are required!');return}
+  if(students.find(s=>String(s.gr)===gr)){showAlert('add-alert','err','This GR Number already exists!');return}
+  students.push({
+    id:nextId(), gr, name,
+    father: document.getElementById('f-father').value.trim(),
+    dob: document.getElementById('f-dob').value,
+    cnic: document.getElementById('f-cnic').value.trim(),
+    contact: document.getElementById('f-contact').value.trim(),
+    cls: document.getElementById('f-class').value.trim(),
+    address: document.getElementById('f-address').value.trim(),
+    admitDate: document.getElementById('f-admit').value,
+    status: document.getElementById('f-status').value,
+    remarks: document.getElementById('f-remarks').value.trim(),
+    photo: document.getElementById('add-photo-data').value,
+  });
+  save(); clearAddForm();
+  toast('ok', `✅ ${name} successfully added!`);
+  showPage('students');
+}
+
+function clearAddForm(){
+  ['f-gr','f-name','f-father','f-dob','f-cnic','f-contact','f-class','f-address','f-admit','f-remarks'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-age').value='';
+  document.getElementById('f-status').value='Active';
+  document.getElementById('add-photo-data').value='';
+  document.getElementById('add-photo-box').innerHTML='<div class="ph-icon">📷</div><div class="ph-label">Click to upload</div>';
+  hideAlert('add-alert');
+}
+
+// ────────────────────────────────────────────
+// PHOTO PREVIEW
+// ────────────────────────────────────────────
+function previewPhoto(inp, boxId, dataId){
+  const file = inp.files[0]; if(!file) return;
+  const r = new FileReader();
+  r.onload = e=>{
+    const box = document.getElementById(boxId);
+    box.innerHTML = `<img src="${e.target.result}" alt="photo">`;
+    document.getElementById(dataId).value = e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+// ────────────────────────────────────────────
+// EDIT
+// ────────────────────────────────────────────
+function openEdit(id){
+  const s = students.find(x=>x.id===id); if(!s) return;
+  document.getElementById('e-id').value=id;
+  document.getElementById('e-gr').value=s.gr||'';
+  document.getElementById('e-name').value=s.name||'';
+  document.getElementById('e-father').value=s.father||'';
+  // fmtDate ensures YYYY-MM-DD format for date inputs
+  document.getElementById('e-dob').value=fmtDate(s.dob);
+  setTimeout(()=>calcAge('e-dob','e-age'),50);
+  document.getElementById('e-cnic').value=s.cnic||'';
+  document.getElementById('e-contact').value=s.contact||'';
+  document.getElementById('e-class').value=s.cls||'';
+  document.getElementById('e-address').value=s.address||'';
+  document.getElementById('e-admit').value=fmtDate(s.admitDate);
+  document.getElementById('e-status').value=s.status||'Active';
+  document.getElementById('e-remarks').value=s.remarks||'';
+  document.getElementById('e-photo-data').value=s.photo||'';
+  const box = document.getElementById('e-photo-box');
+  box.innerHTML = s.photo
+    ? `<img src="${s.photo}" alt="photo">`
+    : '<div class="ph-icon">📷</div><div class="ph-label">Click to change</div>';
+  openModal('m-edit');
+}
+
+function saveEdit(){
+  const id=parseInt(document.getElementById('e-id').value);
+  const idx=students.findIndex(x=>x.id===id); if(idx<0) return;
+  const orig=students[idx];
+  // If date field is empty, keep original value — do NOT overwrite with blank
+  const newDob=document.getElementById('e-dob').value||fmtDate(orig.dob)||orig.dob||'';
+  const newAdmit=document.getElementById('e-admit').value||fmtDate(orig.admitDate)||orig.admitDate||'';
+  students[idx]={...orig,
+    gr:document.getElementById('e-gr').value.trim()||orig.gr,
+    name:document.getElementById('e-name').value.trim()||orig.name,
+    father:document.getElementById('e-father').value.trim(),
+    dob:newDob,
+    cnic:document.getElementById('e-cnic').value.trim(),
+    contact:document.getElementById('e-contact').value.trim(),
+    cls:document.getElementById('e-class').value.trim(),
+    address:document.getElementById('e-address').value.trim(),
+    admitDate:newAdmit,
+    status:document.getElementById('e-status').value,
+    remarks:document.getElementById('e-remarks').value.trim(),
+    photo:document.getElementById('e-photo-data').value||orig.photo||'',
+  };
+  save(); closeModal('m-edit'); renderStudents();
+  toast('ok','✅ Student updated successfully!');
+}
+
+// ────────────────────────────────────────────
+// DELETE
+// ────────────────────────────────────────────
+function openDelete(id){
+  const s=students.find(x=>x.id===id); if(!s) return;
+  delTarget=id;
+  document.getElementById('del-name').textContent=s.name;
+  openModal('m-delete');
+}
+function confirmDelete(){
+  students=students.filter(s=>s.id!==delTarget);
+  save(); closeModal('m-delete'); renderStudents();
+  toast('err','🗑 Student deleted');
+  delTarget=null;
+}
+
+// ────────────────────────────────────────────
+// PRINT SINGLE STUDENT
+// ────────────────────────────────────────────
+function printStudent(id){
+  const s=students.find(x=>x.id===id); if(!s) return;
+  document.getElementById('m-print-body').innerHTML=`
+    <div style="font-family:'Karla',sans-serif">
+      <div style="text-align:center;padding-bottom:14px;border-bottom:2px solid var(--gold);margin-bottom:18px">
+        <div style="font-size:24px;margin-bottom:6px">🏫</div>
+        <h2 style="font-family:'Crimson Pro',serif;color:var(--navy);font-size:18px">${SCHOOL}</h2>
+        <p style="color:var(--muted);font-size:12px">Academic Year ${ACADEMIC_YEAR}</p>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:18px;margin-bottom:18px">
+        ${s.photo
+          ?`<img src="${s.photo}" style="width:80px;height:100px;object-fit:cover;border-radius:8px;border:2px solid var(--gold);flex-shrink:0">`
+          :`<div style="width:80px;height:100px;background:var(--light);border-radius:8px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0">👤</div>`}
+        <div style="flex:1">
+          <h3 style="font-family:'Crimson Pro',serif;font-size:20px;color:var(--navy);margin-bottom:4px">${s.name}</h3>
+          ${s.father?`<p style="color:var(--muted);font-size:13px">S/o ${s.father}</p>`:''}
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        ${[['GR Number',s.gr||'—'],['Class',s.cls||'—'],['Date of Birth',displayDate(s.dob)],
+           ['CNIC / B.Form',s.cnic||'—'],['Contact',s.contact||'—'],['Address',s.address||'—'],
+           ['Admission Date',displayDate(s.admitDate)],['Status',s.status||'—'],['Remarks',s.remarks||'—']]
+          .map(([k,v])=>`<tr style="border-bottom:1px solid #eee">
+            <td style="padding:8px 10px;font-weight:700;color:var(--muted);width:38%;font-size:11px;text-transform:uppercase;letter-spacing:.8px">${k}</td>
+            <td style="padding:8px 10px;color:var(--text);font-weight:600">${v}</td>
+          </tr>`).join('')}
+      </table>
+      <div style="margin-top:30px;display:flex;justify-content:flex-end">
+        <div style="text-align:center">
+          <div style="border-top:1px solid #999;width:160px;margin-bottom:6px"></div>
+          <div style="font-size:11px;color:var(--muted)">Class Teacher Signature</div>
+        </div>
+      </div>
+    </div>`;
+  openModal('m-print');
+}
+
+function printAllStudents(){
+  const q=(document.getElementById('stud-search')?.value||'').toLowerCase().trim();
+  const filterCls=document.getElementById('stud-filter-class')?.value||'';
+  const filterSt=document.getElementById('stud-filter-status')?.value||'';
+  let arr=students;
+  if(q) arr=arr.filter(s=>s.name?.toLowerCase().includes(q)||String(s.gr||'').includes(q));
+  if(filterCls) arr=arr.filter(s=>s.cls===filterCls);
+  if(filterSt) arr=arr.filter(s=>s.status===filterSt);
+  if(!arr.length){toast('err','No students found!');return}
+
+  const rows=arr.map((s,i)=>{
+    const stBg=s.status==='Active'||s.status==='New Student'?'#D7F5E6':s.status==='Left'?'#FFE5E5':'#FFF3D0';
+    const stCol=s.status==='Active'||s.status==='New Student'?'#1B6B4A':s.status==='Left'?'#B82020':'#8B5E00';
+    const photoCell=s.photo
+      ?`<img src="${s.photo}" style="width:40px;height:50px;object-fit:cover;border-radius:5px;border:2px solid #C8940A;display:block;margin:auto">`
+      :`<div style="width:40px;height:50px;background:#eef2f9;border-radius:5px;border:1.5px solid #D4DDED;display:flex;align-items:center;justify-content:center;font-size:18px;margin:auto">👤</div>`;
+    return `<tr style="background:${i%2===0?'#fff':'#f7f9fc'}">
+      <td style="text-align:center;padding:5px 4px;border:1px solid #ddd;font-size:11px;font-weight:700;color:#555;vertical-align:middle">${i+1}</td>
+      <td style="text-align:center;padding:4px;border:1px solid #ddd;vertical-align:middle">${photoCell}</td>
+      <td style="text-align:center;padding:5px 6px;border:1px solid #ddd;font-size:11px;font-weight:800;color:#0B1E3D;vertical-align:middle">${s.gr||'—'}</td>
+      <td style="padding:5px 7px;border:1px solid #ddd;font-size:11px;vertical-align:middle">
+        <div style="font-weight:800;color:#0B1E3D">${s.name}</div>
+        ${s.father?`<div style="font-size:9px;color:#888;margin-top:1px">S/o ${s.father}</div>`:''}
+      </td>
+      <td style="text-align:center;padding:5px 6px;border:1px solid #ddd;font-size:10px;vertical-align:middle">${displayDate(s.dob)}</td>
+      <td style="text-align:center;padding:5px 5px;border:1px solid #ddd;font-size:10px;vertical-align:middle">${s.cnic||'—'}</td>
+      <td style="text-align:center;padding:5px 6px;border:1px solid #ddd;font-size:10px;vertical-align:middle">${s.contact||'—'}</td>
+      <td style="text-align:center;padding:5px 6px;border:1px solid #ddd;font-size:11px;font-weight:700;vertical-align:middle">${s.cls||'—'}</td>
+      <td style="text-align:center;padding:5px 6px;border:1px solid #ddd;font-size:10px;vertical-align:middle">${displayDate(s.admitDate)}</td>
+      <td style="text-align:center;padding:5px 6px;border:1px solid #ddd;vertical-align:middle">
+        <span style="background:${stBg};color:${stCol};padding:2px 7px;border-radius:10px;font-size:9px;font-weight:800;white-space:nowrap">${s.status}</span>
+      </td>
+    </tr>`;
+  }).join('');
+
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html>
+<html><head><title>Students List</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,sans-serif;background:#fff;color:#0F1F3C}
+  .hdr{text-align:center;border-bottom:3px solid #C8940A;padding:10px 0 12px;margin-bottom:14px}
+  .hdr h2{font-size:16px;font-weight:900;color:#0B1E3D;letter-spacing:.3px}
+  .hdr p{font-size:10px;color:#555;margin-top:3px}
+  table{width:100%;border-collapse:collapse}
+  thead tr{background:#0B1E3D;color:#fff}
+  thead th{padding:8px 6px;font-size:10px;font-weight:700;text-align:center;letter-spacing:.4px;border:1px solid #1a3a6e}
+  thead th.left{text-align:left;padding-left:8px}
+  .foot{margin-top:16px;display:flex;justify-content:space-between;font-size:10px;color:#777;border-top:1px solid #ddd;padding-top:10px}
+  @page{size:A4 landscape;margin:0.8cm}
+  @media print{body{padding:0}}
+</style></head>
+<body>
+<div class="hdr">
+  <h2>🏫 Govt Pilot Higher Secondary School Larkana</h2>
+  <p>Students Master List &nbsp;|&nbsp; Academic Year ${ACADEMIC_YEAR} &nbsp;|&nbsp; Total: ${arr.length} Students${filterCls?' &nbsp;|&nbsp; Class: '+filterCls:''}${filterSt?' &nbsp;|&nbsp; Status: '+filterSt:''}</p>
+  <p style="margin-top:3px;font-size:9px;color:#888">Printed on: ${new Date().toLocaleDateString('en-PK',{day:'2-digit',month:'long',year:'numeric'})}</p>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th style="width:30px">S.No</th>
+      <th style="width:52px">Photo</th>
+      <th style="width:50px">GR No</th>
+      <th class="left" style="width:150px">Name</th>
+      <th style="width:72px">DOB</th>
+      <th style="width:110px">CNIC / B.Form</th>
+      <th style="width:88px">Contact</th>
+      <th style="width:55px">Class</th>
+      <th style="width:75px">Admitted</th>
+      <th style="width:70px">Status</th>
+    </tr>
+  </thead>
+  <tbody>${rows}</tbody>
+</table>
+<div class="foot">
+  <span>Class Teacher: ____________________________</span>
+  <span>Head Teacher: ____________________________</span>
+  <span>Date: _________________</span>
+</div>
+<script>window.onload=()=>window.print()<\/script>
+</body></html>`);
+  w.document.close();
+}
+
+// ────────────────────────────────────────────
+// ID CARDS
+// ────────────────────────────────────────────
+function initIDPage(){
+  searchIDStudents('');
+}
+
+function searchIDStudents(q){
+  const cls = document.getElementById('id-class-filter')?.value||'';
+  let arr = students.filter(s=>s.status==='Active');
+  if(cls) arr = arr.filter(s=>s.cls===cls);
+  if(q) arr = arr.filter(s=>s.name?.toLowerCase().includes(q.toLowerCase())||String(s.gr||'').includes(q));
+  const res = document.getElementById('id-results');
+  res.innerHTML = arr.slice(0,12).map(s=>`
+    <button class="btn btn-ghost btn-sm" style="border:1.5px solid var(--border)" onclick="showIDCard(${s.id})">
+      ${s.photo?`<img src="${s.photo}" style="width:20px;height:24px;object-fit:cover;border-radius:3px">`:''} <b>${s.gr||'—'}</b> – ${s.name}
+    </button>`).join('') +
+    (arr.length>12?`<span style="color:var(--muted);font-size:12px;padding:6px">+${arr.length-12} more…</span>`:'') ||
+    '<p style="color:var(--muted);font-size:13px">No students found</p>';
+}
+
+function showIDCard(id){
+  const s = students.find(x=>x.id===id); if(!s) return;
+  document.getElementById('id-card-wrap').innerHTML = buildIDCard(s);
+  document.getElementById('id-preview-section').style.display='block';
+  showPage('id-cards');
+  setTimeout(()=>document.getElementById('id-preview-section').scrollIntoView({behavior:'smooth'}),100);
+}
+
+function buildIDCard(s){
+  return `<div class="id-portrait">
+    <div class="id-top">
+      <div class="id-school-seal">🏛️</div>
+      <div class="id-school-name">${SCHOOL}</div>
+      <div class="id-school-sub">Larkana – Sindh</div>
+    </div>
+    <div class="id-photo-wrap">
+      <div class="id-photo">
+        ${s.photo?`<img src="${s.photo}" alt="${s.name}">`:'👤'}
+      </div>
+    </div>
+    <div class="id-name-row">
+      <div class="id-name">${s.name}</div>
+      ${s.father?`<div style="font-size:11px;color:var(--muted);margin-top:2px">S/o ${s.father}</div>`:''}
+    </div>
+    <div class="id-class-row">Class: ${s.cls||'—'} &nbsp;|&nbsp; Academic Year: ${ACADEMIC_YEAR}</div>
+    <div class="id-details">
+      <div class="id-detail-row"><span class="idk">GR No</span><span class="idv">${s.gr||'—'}</span></div>
+      <div class="id-detail-row"><span class="idk">Date of Birth</span><span class="idv">${displayDate(s.dob)}</span></div>
+      ${s.age?`<div class="id-detail-row"><span class="idk">Age</span><span class="idv">${s.age}</span></div>`:''}
+      <div class="id-detail-row"><span class="idk">CNIC / B.Form</span><span class="idv">${s.cnic||'—'}</span></div>
+      <div class="id-detail-row"><span class="idk">Contact</span><span class="idv">${s.contact||'—'}</span></div>
+      ${s.address?`<div class="id-detail-row"><span class="idk">Address</span><span class="idv">${s.address}</span></div>`:''}
+      <div class="id-detail-row"><span class="idk">Admission</span><span class="idv">${displayDate(s.admitDate)}</span></div>
+    </div>
+    <div style="border-top:1.5px solid var(--border);margin:0 14px 0;padding:10px 0 8px;display:flex;justify-content:space-between;align-items:flex-end">
+      <div style="text-align:center">
+        <div style="width:90px;border-top:1.5px solid #0F1F3C;margin-bottom:4px"></div>
+        <div style="font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px">Class Teacher</div>
+      </div>
+      <div style="text-align:center">
+        <div style="width:90px;border-top:1.5px solid #0F1F3C;margin-bottom:4px"></div>
+        <div style="font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px">Principal</div>
+      </div>
+    </div>
+    <div class="id-bottom">
+      <span class="session-lbl">Academic Year: ${ACADEMIC_YEAR}</span>
+      <span class="valid-lbl">If found, return to school</span>
+    </div>
+  </div>`;
+}
+
+function printIDCard(){
+  const c = document.getElementById('id-card-wrap').innerHTML;
+  const w = window.open('','_blank','width=500,height=860');
+  w.document.write(`<!DOCTYPE html><html><head><title>ID Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700;900&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body{background:#f0f0f0;display:flex;justify-content:center;padding:30px;font-family:'Karla',sans-serif}
+    .id-portrait{width:3.375in;border:2.5px solid #C8940A;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+    .id-top{background:linear-gradient(160deg,#0B1E3D,#1E3A6E 60%,#1B6B4A);padding:18px 16px 14px;text-align:center}
+    .id-school-seal{width:52px;height:52px;background:rgba(255,255,255,.15);border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:26px;border:2px solid rgba(240,180,41,.5)}
+    .id-school-name{color:#fff;font-family:'Crimson Pro',serif;font-size:12px;font-weight:700;line-height:1.4}
+    .id-school-sub{color:rgba(240,180,41,.85);font-size:10px;margin-top:3px}
+    .id-photo-wrap{display:flex;justify-content:center;padding:16px 16px 8px}
+    .id-photo{width:90px;height:110px;border:3px solid #C8940A;border-radius:10px;overflow:hidden;background:#eef2f9;display:flex;align-items:center;justify-content:center;font-size:36px;color:#6B7FA3}
+    .id-photo img{width:100%;height:100%;object-fit:cover}
+    .id-name-row{text-align:center;padding:4px 16px 10px}
+    .id-name{font-family:'Crimson Pro',serif;font-size:17px;font-weight:900;color:#0B1E3D}
+    .id-class-row{background:#0B1E3D;color:#F0B429;text-align:center;font-size:11px;font-weight:700;letter-spacing:1px;padding:5px;text-transform:uppercase}
+    .id-details{padding:12px 16px;display:grid;gap:6px}
+    .id-detail-row{display:flex;gap:8px;font-size:11.5px}
+    .idk{color:#6B7FA3;font-weight:700;min-width:80px;text-transform:uppercase;font-size:10px;padding-top:1px}
+    .idv{color:#0F1F3C;font-weight:600;flex:1}
+    .id-bottom{background:linear-gradient(135deg,#C8940A,#F0B429);padding:8px 16px;display:flex;justify-content:space-between;align-items:center}
+    .session-lbl{font-size:10px;font-weight:700;color:#0B1E3D}
+    .valid-lbl{font-size:9px;color:#0B1E3D;opacity:.7}
+    @media print{body{background:#fff;padding:0}@page{size:3.375in 6.5in;margin:0}.id-portrait{box-shadow:none;border-radius:0}}
+  </style></head><body>${c}</body></html>`);
+  w.document.close(); setTimeout(()=>w.print(),700);
+}
+
+function printAllIDCards(){
+  const cls = document.getElementById('id-class-filter')?.value||'';
+  let arr = students.filter(s=>s.status==='Active'||s.status==='New Student');
+  if(cls) arr=arr.filter(s=>s.cls===cls);
+  if(!arr.length){toast('err','No active students found');return}
+  const w=window.open('','_blank');
+  const cards=arr.map(s=>buildIDCard(s)).join('');
+  w.document.write(`<!DOCTYPE html><html><head><title>ID Cards</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700;900&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{font-family:'Karla',sans-serif;background:#f4f6fb;padding:16px}
+    .cards-wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-start}
+    .id-portrait{width:3.375in;border:2.5px solid #C8940A;border-radius:14px;overflow:hidden;background:#fff;break-inside:avoid;margin-bottom:4px}
+    .id-top{background:linear-gradient(160deg,#0B1E3D,#1E3A6E 60%,#1B6B4A);padding:14px 14px 12px;text-align:center}
+    .id-school-seal{width:46px;height:46px;background:rgba(255,255,255,.15);border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid rgba(240,180,41,.5)}
+    .id-school-name{color:#fff;font-family:'Crimson Pro',serif;font-size:11.5px;font-weight:700;line-height:1.4}
+    .id-school-sub{color:rgba(240,180,41,.85);font-size:9.5px;margin-top:2px}
+    .id-photo-wrap{display:flex;justify-content:center;padding:12px 14px 6px}
+    .id-photo{width:80px;height:100px;border:3px solid #C8940A;border-radius:10px;overflow:hidden;background:#eef2f9;display:flex;align-items:center;justify-content:center;font-size:32px;color:#6B7FA3}
+    .id-photo img{width:100%;height:100%;object-fit:cover}
+    .id-name-row{text-align:center;padding:3px 14px 8px}
+    .id-name{font-family:'Crimson Pro',serif;font-size:15px;font-weight:900;color:#0B1E3D}
+    .id-class-row{background:#0B1E3D;color:#F0B429;text-align:center;font-size:10px;font-weight:700;letter-spacing:1px;padding:5px;text-transform:uppercase}
+    .id-details{padding:9px 14px;display:grid;gap:5px}
+    .id-detail-row{display:flex;gap:8px;font-size:10.5px}
+    .idk{color:#6B7FA3;font-weight:700;min-width:76px;text-transform:uppercase;font-size:9px;padding-top:1px}
+    .idv{color:#0F1F3C;font-weight:600;flex:1}
+    .id-bottom{background:linear-gradient(135deg,#C8940A,#F0B429);padding:7px 14px;display:flex;justify-content:space-between;align-items:center}
+    .session-lbl{font-size:10px;font-weight:700;color:#0B1E3D}
+    .valid-lbl{font-size:9px;color:#0B1E3D;opacity:.7}
+    @media print{body{background:#fff;padding:8px}@page{size:A4;margin:.5cm}.cards-wrap{display:flex;flex-wrap:wrap;gap:8px}}
+  </style></head><body>
+  <div class="cards-wrap">${cards}</div>
+  <script>window.onload=()=>window.print()<\/script>
+  </body></html>`);
+  w.document.close();
+}
+
+// ────────────────────────────────────────────
+// DATE DISPLAY — YYYY-MM-DD → DD-MM-YYYY
+// ────────────────────────────────────────────
+function displayDate(v){
+  if(!v||v==='—') return '—';
+  const s=String(v).trim();
+  // Already DD-MM-YYYY
+  if(/^\d{2}-\d{2}-\d{4}$/.test(s)) return s;
+  // YYYY-MM-DD → convert
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)){
+    const [yr,mo,dd]=s.split('-');
+    return `${dd}-${mo}-${yr}`;
+  }
+  return s||'—';
+}
+function fmtDate(v){
+  if(!v) return '';
+  const s=String(v).trim();
+  if(!s||s==='—') return '';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  // Excel serial number
+  if(/^\d{4,5}$/.test(s)){
+    const d=new Date((parseInt(s)-25569)*86400*1000);
+    if(!isNaN(d.getTime())) return d.toISOString().split('T')[0];
+  }
+  const d=new Date(s);
+  if(!isNaN(d.getTime())) return d.toISOString().split('T')[0];
+  return ''; // can't parse — return empty so input stays blank but original text lost, better than crashing
+}
+
+// ────────────────────────────────────────────
+// ATTENDANCE — TAB SWITCH
+// ────────────────────────────────────────────
+function initAttPage(){
+  if(!document.getElementById('att-date').value)
+    document.getElementById('att-date').value=new Date().toISOString().split('T')[0];
+  if(!document.getElementById('att-month').value){
+    const now=new Date();
+    document.getElementById('att-month').value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  }
+  switchAttTab('daily');
+}
+
+function switchAttTab(tab){
+  const isDaily = tab==='daily';
+  document.getElementById('att-daily-panel').style.display = isDaily?'block':'none';
+  document.getElementById('att-monthly-panel').style.display = isDaily?'none':'block';
+  const tabD=document.getElementById('att-tab-daily');
+  const tabM=document.getElementById('att-tab-monthly');
+  if(tabD){
+    tabD.style.background=isDaily?'var(--navy)':'transparent';
+    tabD.style.color=isDaily?'#fff':'var(--muted)';
+  }
+  if(tabM){
+    tabM.style.background=!isDaily?'var(--navy)':'transparent';
+    tabM.style.color=!isDaily?'#fff':'var(--muted)';
+  }
+}
+
+// ────────────────────────────────────────────
+// DAILY ATTENDANCE
+// ────────────────────────────────────────────
+function loadDailyAttendance(){
+  const dateVal=document.getElementById('att-date').value;
+  const clsFilter=document.getElementById('att-day-class')?.value||'';
+  if(!dateVal){toast('err','Please select a date!');return}
+
+  // Only Active and New Student — NOT Promoted/Transferred/Left
+  let activeStudents=students.filter(s=>s.status==='Active'||s.status==='New Student');
+  if(clsFilter) activeStudents=activeStudents.filter(s=>s.cls===clsFilter);
+
+  if(!activeStudents.length){
+    toast('err',clsFilter?`Class "${clsFilter}" has no active students!`:'No Active or New Students found!');
+    return;
+  }
+
+  const d=new Date(dateVal);
+  const dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const dayName=dayNames[d.getDay()];
+  const formatted=d.toLocaleDateString('en-PK',{day:'2-digit',month:'long',year:'numeric'});
+
+  document.getElementById('att-daily-title').textContent=`📅 ${clsFilter||'All Classes'} — ${formatted} (${dayName})`;
+
+  const key='day_'+dateVal;
+  if(!attendance[key]) attendance[key]={};
+
+  // default H on Sunday/Friday, empty otherwise
+  const isFriSun=(d.getDay()===0||d.getDay()===5);
+
+  document.getElementById('att-daily-tbody').innerHTML=activeStudents.map((s,i)=>{
+    const cur=attendance[key][s.id]||{status:isFriSun?'H':'',remark:''};
+    const st=typeof cur==='object'?cur.status:cur;
+    const rm=typeof cur==='object'?cur.remark:'';
+    const btnCls=(v)=>`btn btn-xs att-day-btn ${st===v?'att-day-active-'+v:''}`;
+    return `<tr id="drow_${s.id}">
+      <td style="text-align:center;font-size:12px;color:var(--muted)">${i+1}</td>
+      <td>
+        ${s.photo
+          ?`<img src="${s.photo}" style="width:30px;height:36px;object-fit:cover;border-radius:5px;border:1.5px solid var(--gold)">`
+          :`<div style="width:30px;height:36px;background:var(--light);border-radius:5px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px">👤</div>`}
+      </td>
+      <td style="font-size:12px;color:var(--muted);font-weight:600">${s.gr||'—'}</td>
+      <td style="font-weight:600">${s.name}<br><span style="font-size:11px;color:var(--muted)">${s.cls||'—'}</span></td>
+      <td>
+        <div style="display:flex;gap:4px;justify-content:center">
+          <button class="att-btn ${st==='P'?'att-P':''}" onclick="setDailyAtt('${key}',${s.id},'P')" title="Present">P</button>
+          <button class="att-btn ${st==='A'?'att-A':''}" onclick="setDailyAtt('${key}',${s.id},'A')" title="Absent">A</button>
+          <button class="att-btn ${st==='L'?'att-L':''}" onclick="setDailyAtt('${key}',${s.id},'L')" title="Leave">L</button>
+          <button class="att-btn ${st==='H'?'att-H':''}" onclick="setDailyAtt('${key}',${s.id},'H')" title="Holiday">H</button>
+        </div>
+      </td>
+      <td><input type="text" id="drm_${s.id}" value="${rm}" placeholder="Remark…"
+        style="width:100%;padding:5px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;outline:none;font-family:'Karla',sans-serif"
+        onchange="setDailyRemark('${key}',${s.id},this.value)"></td>
+    </tr>`;
+  }).join('');
+
+  updateDailyCount(key, activeStudents.length);
+  document.getElementById('att-daily-card').style.display='block';
+}
+
+function setDailyAtt(key,sid,val){
+  if(!attendance[key]) attendance[key]={};
+  const rm=(attendance[key][sid]&&typeof attendance[key][sid]==='object')?attendance[key][sid].remark:'';
+  attendance[key][sid]={status:val,remark:rm};
+  // Update buttons in that row
+  const row=document.getElementById(`drow_${sid}`);
+  if(row){
+    row.querySelectorAll('.att-btn').forEach(b=>{
+      const bv=b.textContent.trim();
+      b.className='att-btn '+(bv===val?`att-${val}`:'');
+    });
+  }
+  updateDailyCount(key, students.filter(s=>s.status==='Active'||s.status==='New Student').length);
+}
+
+function setDailyRemark(key,sid,val){
+  if(!attendance[key]) attendance[key]={};
+  const st=(attendance[key][sid]&&typeof attendance[key][sid]==='object')?attendance[key][sid].status:'';
+  attendance[key][sid]={status:st,remark:val};
+}
+
+function updateDailyCount(key,total){
+  const arr=Object.values(attendance[key]||{});
+  const P=arr.filter(v=>(typeof v==='object'?v.status:v)==='P').length;
+  const A=arr.filter(v=>(typeof v==='object'?v.status:v)==='A').length;
+  const L=arr.filter(v=>(typeof v==='object'?v.status:v)==='L').length;
+  const H=arr.filter(v=>(typeof v==='object'?v.status:v)==='H').length;
+  const el=document.getElementById('att-daily-count');
+  if(el) el.innerHTML=`<span style="color:#1B6B4A;font-weight:700">P: ${P}</span> &nbsp; <span style="color:#B82020;font-weight:700">A: ${A}</span> &nbsp; <span style="color:#8B5E00;font-weight:700">L: ${L}</span> &nbsp; <span style="color:#555;font-weight:700">H: ${H}</span> &nbsp; <span style="color:var(--muted)">Total: ${total}</span>`;
+}
+
+function markDailyAll(val){
+  const dateVal=document.getElementById('att-date').value;
+  if(!dateVal){toast('err','Please select a date first!');return}
+  const clsFilter=document.getElementById('att-day-class')?.value||'';
+  const key='day_'+dateVal;
+  let activeStudents=students.filter(s=>s.status==='Active'||s.status==='New Student');
+  if(clsFilter) activeStudents=activeStudents.filter(s=>s.cls===clsFilter);
+  activeStudents.forEach(s=>{
+    if(!attendance[key]) attendance[key]={};
+    attendance[key][s.id]={status:val,remark:''};
+  });
+  loadDailyAttendance();
+}
+
+function saveDailyAttendance(){
+  save();
+  toast('ok','✅ Attendance saved successfully!');
+}
+
+// ────────────────────────────────────────────
+// MONTHLY REPORT (read-only grid from daily data)
+// ────────────────────────────────────────────
+function loadMonthlyReport(){
+  const month=document.getElementById('att-month').value;
+  if(!month){toast('err','Please select a month!');return}
+  const [yr,mo]=month.split('-').map(Number);
+  const daysInMonth=new Date(yr,mo,0).getDate();
+  const days=Array.from({length:daysInMonth},(_,i)=>i+1);
+  const activeStudents=students.filter(s=>s.status==='Active'||s.status==='New Student');
+  if(!activeStudents.length){toast('err','No active students found!');return}
+
+  const monthLabel=new Date(yr,mo-1).toLocaleString('en',{month:'long',year:'numeric'});
+  document.getElementById('att-monthly-title').textContent=`Monthly Report — ${monthLabel}`;
+  const dayNames=['S','M','T','W','T','F','S'];
+
+  document.getElementById('att-monthly-thead').innerHTML=`<tr>
+    <th style="text-align:left;padding-left:10px">#</th>
+    <th style="text-align:left;padding-left:10px">Name</th>
+    <th style="text-align:left;padding-left:8px">GR</th>
+    ${days.map(d=>{
+      const dow=new Date(yr,mo-1,d).getDay();
+      const isWkd=(dow===0||dow===5);
+      return `<th style="min-width:28px;padding:6px 3px;${isWkd?'background:#1a3060;opacity:.8':''}">
+        <div style="font-size:11px">${d}</div>
+        <div style="font-size:9px;opacity:.7">${dayNames[dow]}</div>
+      </th>`;
+    }).join('')}
+    <th style="background:#1a5a30;min-width:28px">P</th>
+    <th style="background:#6b1010;min-width:28px">A</th>
+    <th style="background:#6b4a00;min-width:28px">L</th>
+    <th style="min-width:36px">%</th>
+  </tr>`;
+
+  const workDays=days.filter(d=>{const dow=new Date(yr,mo-1,d).getDay();return dow!==0&&dow!==5;}).length;
+
+  document.getElementById('att-monthly-tbody').innerHTML=activeStudents.map((s,idx)=>{
+    let P=0,A=0,L=0;
+    const cells=days.map(d=>{
+      const dateStr=`${yr}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const key='day_'+dateStr;
+      const rec=attendance[key]?.[s.id];
+      const st=rec?(typeof rec==='object'?rec.status:rec):'';
+      if(st==='P') P++;else if(st==='A') A++;else if(st==='L') L++;
+      const bg=st==='P'?'#D7F5E6':st==='A'?'#FFE5E5':st==='L'?'#FFF3D0':st==='H'?'#e8e8e8':'';
+      const col=st==='P'?'#1B6B4A':st==='A'?'#B82020':st==='L'?'#8B5E00':st==='H'?'#666':'#ccc';
+      return `<td style="padding:2px 1px">
+        <div style="width:24px;height:24px;border-radius:4px;background:${bg};color:${col};font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:auto">${st||''}</div>
+      </td>`;
+    }).join('');
+    const pct=workDays>0?Math.round(P/workDays*100):0;
+    const pctColor=pct>=75?'#1B6B4A':pct>=50?'#8B5E00':'#B82020';
+    return `<tr>
+      <td style="padding-left:10px;font-size:12px;color:var(--muted)">${idx+1}</td>
+      <td style="padding-left:10px;font-size:12px;font-weight:600;white-space:nowrap">${s.name}</td>
+      <td style="padding-left:8px;font-size:11px;color:var(--muted)">${s.gr||'—'}</td>
+      ${cells}
+      <td style="font-weight:700;color:#1B6B4A;font-size:12px">${P}</td>
+      <td style="font-weight:700;color:#B82020;font-size:12px">${A}</td>
+      <td style="font-weight:700;color:#8B5E00;font-size:12px">${L}</td>
+      <td style="font-weight:700;font-size:12px;color:${pctColor}">${pct}%</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('att-monthly-card').style.display='block';
+}
+
+// ────────────────────────────────
+// Helper: get attendance month data
+// ────────────────────────────────
+function getMonthlyPrintData(){
+  const month=document.getElementById('att-month').value;
+  if(!month){switchAttTab('monthly');toast('err','Please select a month first!');return null;}
+  const [yr,mo]=month.split('-').map(Number);
+  const daysInMonth=new Date(yr,mo,0).getDate();
+  const allDays=Array.from({length:31},(_,i)=>i+1);
+  const activeStudents=students.filter(s=>s.status==='Active'||s.status==='New Student');
+  if(!activeStudents.length){toast('err','No active students found!');return null;}
+  const monthLabel=new Date(yr,mo-1).toLocaleString('en',{month:'long',year:'numeric'});
+  return {yr,mo,daysInMonth,allDays,activeStudents,monthLabel,month};
+}
+
+// ── PRINT 1: Monthly Attendance Sheet ──
+function printMonthlyAttendance(){
+  const d=getMonthlyPrintData(); if(!d) return;
+  const {yr,mo,daysInMonth,allDays,activeStudents,monthLabel}=d;
+  const dayNames=['Su','Mo','Tu','We','Th','Fr','Sa'];
+
+  const dayHeaders=allDays.map(day=>{
+    if(day>daysInMonth) return `<th style="background:#e0e0e0;color:#bbb;font-size:8px;padding:2px 0;border:1px solid #ccc">${day}</th>`;
+    const dow=new Date(yr,mo-1,day).getDay();
+    const isWkd=(dow===0||dow===5);
+    return `<th style="background:${isWkd?'#1a3a6e':'#0B1E3D'};color:#fff;font-size:8px;padding:3px 1px;text-align:center;border:1px solid #1a3a6e;min-width:18px">
+      <div style="font-weight:900">${day}</div>
+      <div style="opacity:.7;font-size:7px">${dayNames[dow]}</div>
+    </th>`;
+  }).join('');
+
+  const rows=activeStudents.map((s,i)=>{
+    let P=0,A=0,L=0;
+    const cells=allDays.map(day=>{
+      if(day>daysInMonth) return `<td style="background:#f0f0f0;border:1px solid #ddd"></td>`;
+      const dateStr=`${yr}-${String(mo).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+      const rec=attendance['day_'+dateStr]?.[s.id];
+      const st=rec?(typeof rec==='object'?rec.status:rec):'';
+      if(st==='P') P++; else if(st==='A') A++; else if(st==='L') L++;
+      const dow=new Date(yr,mo-1,day).getDay();
+      const isWkd=(dow===0||dow===5);
+      const bg=st==='P'?'#c8f0d8':st==='A'?'#ffd0d0':st==='L'?'#fff0c0':st==='H'?'#e4e4e4':isWkd?'#e8ecf8':'#fff';
+      const col=st==='P'?'#1B6B4A':st==='A'?'#B82020':st==='L'?'#8B5E00':st==='H'?'#666':'';
+      return `<td style="text-align:center;border:1px solid #ddd;padding:0;background:${bg}"><span style="font-size:8px;font-weight:800;color:${col}">${st}</span></td>`;
+    }).join('');
+    const pct=P+A+L>0?Math.round(P/(P+A+L)*100):0;
+    const pc=pct>=75?'#1B6B4A':pct>=50?'#8B5E00':'#B82020';
+    return `<tr style="background:${i%2===0?'#fff':'#f7f9fc'}">
+      <td style="text-align:center;padding:2px 3px;border:1px solid #ddd;font-size:9px;font-weight:700;color:#555">${i+1}</td>
+      <td style="padding:2px 5px;border:1px solid #ddd;font-size:8.5px;font-weight:700;word-break:break-word;min-width:90px" title="${s.name}">${s.name}</td>
+      <td style="text-align:center;padding:2px 3px;border:1px solid #ddd;font-size:8px;color:#555">${s.gr||'—'}</td>
+      ${cells}
+      <td style="text-align:center;border:1px solid #ddd;font-weight:800;color:#1B6B4A;font-size:9px;background:#e8f8ef">${P}</td>
+      <td style="text-align:center;border:1px solid #ddd;font-weight:800;color:#B82020;font-size:9px;background:#fde8e8">${A}</td>
+      <td style="text-align:center;border:1px solid #ddd;font-weight:800;color:#8B5E00;font-size:9px;background:#fff8e0">${L}</td>
+      <td style="text-align:center;border:1px solid #ddd;font-weight:800;font-size:9px;color:${pc}">${pct}%</td>
+    </tr>`;
+  }).join('');
+
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>Attendance — ${monthLabel}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#fff;color:#0F1F3C;font-size:9px}
+.hdr{text-align:center;border-bottom:3px solid #C8940A;padding:6px 0 8px;margin-bottom:8px}
+.hdr h2{font-size:13px;font-weight:900;color:#0B1E3D}
+.hdr p{font-size:9px;color:#555;margin-top:2px}
+.legend{display:flex;gap:10px;margin-bottom:6px;font-size:8px;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:2px}
+.leg-dot{width:10px;height:10px;border-radius:2px;border:1px solid #ccc;display:inline-block}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead tr{background:#0B1E3D;color:#fff}
+thead th{border:1px solid #1a3a6e;font-weight:700;text-align:center;vertical-align:middle}
+.foot{margin-top:10px;display:flex;justify-content:space-between;font-size:9px;color:#777;border-top:1px solid #ddd;padding-top:8px}
+@page{size:A4 landscape;margin:0.5cm}
+@media print{body{padding:0}table{font-size:7.5px}}
+</style></head><body>
+<div class="hdr">
+  <h2>Govt Pilot Higher Secondary School Larkana</h2>
+  <p>Monthly Attendance Register | <b>${monthLabel}</b> | Academic Year ${ACADEMIC_YEAR} | Total: ${activeStudents.length}</p>
+</div>
+<div class="legend">
+  <div class="leg"><div class="leg-dot" style="background:#c8f0d8"></div>P=Present</div>
+  <div class="leg"><div class="leg-dot" style="background:#ffd0d0"></div>A=Absent</div>
+  <div class="leg"><div class="leg-dot" style="background:#fff0c0"></div>L=Leave</div>
+  <div class="leg"><div class="leg-dot" style="background:#e4e4e4"></div>H=Holiday</div>
+  <div class="leg"><div class="leg-dot" style="background:#e8ecf8"></div>Fri/Sun</div>
+  <div class="leg"><div class="leg-dot" style="background:#f0f0f0"></div>N/A</div>
+  <span style="margin-left:auto">Printed: ${new Date().toLocaleDateString('en-PK',{day:'2-digit',month:'long',year:'numeric'})}</span>
+</div>
+<table>
+  <colgroup>
+    <col style="width:22px"><col style="width:120px"><col style="width:36px">
+    ${allDays.map(()=>'<col style="width:18px">').join('')}
+    <col style="width:20px"><col style="width:20px"><col style="width:20px"><col style="width:26px">
+  </colgroup>
+  <thead><tr>
+    <th style="font-size:8px;padding:4px 2px">#</th>
+    <th style="font-size:8px;padding:4px;text-align:left">Student Name</th>
+    <th style="font-size:8px;padding:4px 2px">GR</th>
+    ${dayHeaders}
+    <th style="font-size:8px;padding:3px 1px;background:#1a5a30">P</th>
+    <th style="font-size:8px;padding:3px 1px;background:#6b1010">A</th>
+    <th style="font-size:8px;padding:3px 1px;background:#6b4a00">L</th>
+    <th style="font-size:8px;padding:3px 1px">%</th>
+  </tr></thead>
+  <tbody>${rows}</tbody>
+</table>
+<div class="foot">
+  <span>Class Teacher: ___________________________</span>
+  <span>Head Teacher: ___________________________</span>
+  <span>Date: ___________</span>
+</div>
+<script>window.onload=()=>window.print()<\/script>
+</body></html>`);
+  w.document.close();
+}
+
+// ── PRINT 2: Monthly Student Details Report ──
+function printMonthlyStudentDetails(){
+  const d=getMonthlyPrintData(); if(!d) return;
+  const {yr,mo,daysInMonth,allDays,activeStudents,monthLabel}=d;
+
+  const rows=activeStudents.map((s,i)=>{
+    let P=0,A=0,L=0;
+    allDays.forEach(day=>{
+      if(day>daysInMonth) return;
+      const dateStr=`${yr}-${String(mo).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+      const rec=attendance['day_'+dateStr]?.[s.id];
+      const st=rec?(typeof rec==='object'?rec.status:rec):'';
+      if(st==='P') P++; else if(st==='A') A++; else if(st==='L') L++;
+    });
+    const pct=P+A+L>0?Math.round(P/(P+A+L)*100):0;
+    const pc=pct>=75?'#1B6B4A':pct>=50?'#8B5E00':'#B82020';
+    const stBg=s.status==='Active'||s.status==='New Student'?'#D7F5E6':'#FFF3D0';
+    const stCol=s.status==='Active'||s.status==='New Student'?'#1B6B4A':'#8B5E00';
+    return `<tr style="background:${i%2===0?'#fff':'#f7f9fc'}">
+      <td style="text-align:center;padding:5px 4px;border:1px solid #ddd;font-size:11px;font-weight:700;color:#555">${i+1}</td>
+      <td style="text-align:center;padding:3px;border:1px solid #ddd">${s.photo?`<img src="${s.photo}" style="width:34px;height:42px;object-fit:cover;border-radius:5px;border:1.5px solid #C8940A;display:block;margin:auto">`:'<div style="width:34px;height:42px;background:#eef2f9;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:16px;margin:auto">👤</div>'}</td>
+      <td style="text-align:center;padding:5px 6px;border:1px solid #ddd;font-size:11px;font-weight:800;color:#0B1E3D">${s.gr||'—'}</td>
+      <td style="padding:5px 7px;border:1px solid #ddd;font-size:11px;font-weight:700">${s.name}${s.father?`<br><span style="font-size:9px;color:#888">S/o ${s.father}</span>`:''}</td>
+      <td style="text-align:center;padding:5px;border:1px solid #ddd;font-size:10px">${displayDate(s.dob)}</td>
+      <td style="text-align:center;padding:5px;border:1px solid #ddd;font-size:10px">${s.cnic||'—'}</td>
+      <td style="text-align:center;padding:5px;border:1px solid #ddd;font-size:10px">${s.contact||'—'}</td>
+      <td style="text-align:center;padding:5px;border:1px solid #ddd;font-size:11px;font-weight:700">${s.cls||'—'}</td>
+      <td style="text-align:center;padding:5px;border:1px solid #ddd;font-size:10px">${displayDate(s.admitDate)}</td>
+      <td style="text-align:center;border:1px solid #ddd"><span style="background:${stBg};color:${stCol};padding:2px 7px;border-radius:10px;font-size:9px;font-weight:800">${s.status}</span></td>
+      <td style="text-align:center;border:1px solid #ddd;font-weight:800;color:#1B6B4A;font-size:11px">${P}</td>
+      <td style="text-align:center;border:1px solid #ddd;font-weight:800;color:#B82020;font-size:11px">${A}</td>
+      <td style="text-align:center;border:1px solid #ddd;font-weight:800;font-size:11px;color:${pc}">${pct}%</td>
+    </tr>`;
+  }).join('');
+
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>Student Report — ${monthLabel}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#fff;color:#0F1F3C}
+.hdr{text-align:center;border-bottom:3px solid #C8940A;padding:10px 0 12px;margin-bottom:14px}
+.hdr h2{font-size:15px;font-weight:900;color:#0B1E3D}
+.hdr p{font-size:10px;color:#555;margin-top:3px}
+table{width:100%;border-collapse:collapse}
+thead tr{background:#0B1E3D;color:#fff}
+thead th{padding:8px 5px;font-size:10px;font-weight:700;text-align:center;border:1px solid #1a3a6e}
+thead th.left{text-align:left;padding-left:8px}
+.foot{margin-top:14px;display:flex;justify-content:space-between;font-size:10px;color:#777;border-top:1px solid #ddd;padding-top:10px}
+@page{size:A4 landscape;margin:0.8cm}
+@media print{body{padding:0}}
+</style></head><body>
+<div class="hdr">
+  <h2>Govt Pilot Higher Secondary School Larkana</h2>
+  <p>Student Monthly Report | <b>${monthLabel}</b> | Academic Year ${ACADEMIC_YEAR} | Total: ${activeStudents.length} Students</p>
+  <p style="font-size:9px;color:#888;margin-top:2px">Printed: ${new Date().toLocaleDateString('en-PK',{day:'2-digit',month:'long',year:'numeric'})}</p>
+</div>
+<table>
+  <thead><tr>
+    <th style="width:28px">S.No</th>
+    <th style="width:46px">Photo</th>
+    <th style="width:46px">GR No</th>
+    <th class="left" style="width:140px">Name</th>
+    <th style="width:70px">DOB</th>
+    <th style="width:105px">CNIC/B.Form</th>
+    <th style="width:82px">Contact</th>
+    <th style="width:50px">Class</th>
+    <th style="width:70px">Admitted</th>
+    <th style="width:65px">Status</th>
+    <th style="width:26px;background:#1a5a30">P</th>
+    <th style="width:26px;background:#6b1010">A</th>
+    <th style="width:32px">Att%</th>
+  </tr></thead>
+  <tbody>${rows}</tbody>
+</table>
+<div class="foot">
+  <span>Class Teacher: ____________________________</span>
+  <span>Head Teacher: ____________________________</span>
+  <span>Date: _________________</span>
+</div>
+<script>window.onload=()=>window.print()<\/script>
+</body></html>`);
+  w.document.close();
+}
+
+// legacy alias
+function printAttendance(){ printMonthlyAttendance(); }
+
+
+// ────────────────────────────────────────────
+// INDIVIDUAL TRANSFER
+// ────────────────────────────────────────────
+function searchTransferStudent(q){
+  const res=document.getElementById('tr-results');
+  if(!q){res.innerHTML='';trTarget=null;return}
+  const arr=students.filter(s=>s.status==='Active'&&
+    (s.name?.toLowerCase().includes(q.toLowerCase())||String(s.gr||'').includes(q))).slice(0,6);
+  if(!arr.length){res.innerHTML='<p style="font-size:13px;color:var(--muted)">No active students found</p>';return}
+  res.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'+
+    arr.map(s=>`<button class="btn btn-ghost btn-sm" onclick="selectTransfer(${s.id})"><b>${s.gr||'—'}</b> – ${s.name}</button>`).join('')+
+    '</div>';
+}
+
+function selectTransfer(id){
+  const s=students.find(x=>x.id===id);if(!s) return;
+  trTarget=id;
+  document.getElementById('tr-selected').value=`${s.name} (GR: ${s.gr||'—'})`;
+  document.getElementById('tr-from').value=s.cls||'Not set';
+  document.getElementById('tr-results').innerHTML='';
+}
+
+function doTransfer(){
+  if(!trTarget){showAlert('tr-alert','err','Please select a student first!');return}
+  const toClass=document.getElementById('tr-to').value.trim();
+  const tDate=document.getElementById('tr-date').value;
+  if(!toClass||!tDate){showAlert('tr-alert','err','To Class and Date are required!');return}
+  const idx=students.findIndex(x=>x.id===trTarget);
+  const s=students[idx];
+  const fromClass=s.cls;
+  students[idx]={...s,cls:toClass,status:'Transferred',leavingDate:tDate,
+    remarks:`Transferred to ${toClass}. ${document.getElementById('tr-reason').value.trim()}`};
+  save();hideAlert('tr-alert');
+  const rc=generateReceiptHTML(s,fromClass,toClass,tDate,document.getElementById('tr-reason').value);
+  document.getElementById('receipt-box').innerHTML=rc;
+  document.getElementById('receipt-sec').style.display='block';
+  document.getElementById('receipt-sec').scrollIntoView({behavior:'smooth'});
+  toast('ok',`✅ ${s.name} transferred to ${toClass}!`);
+  ['tr-search','tr-selected','tr-from','tr-to','tr-date','tr-reason'].forEach(i=>document.getElementById(i).value='');
+  trTarget=null;
+}
+
+function generateReceiptHTML(s,from,to,date,reason){
+  return `<div class="receipt">
+    <div class="rcp-head">
+      <h2>🏫 ${SCHOOL}</h2>
+      <p>Academic Year: ${ACADEMIC_YEAR}</p>
+    </div>
+    <div class="rcp-title">STUDENT TRANSFER RECEIPT</div>
+    <div class="rcp-row"><span class="k">Receipt No</span><span class="v">TR-${Date.now().toString().slice(-6)}</span></div>
+    <div class="rcp-row"><span class="k">Date</span><span class="v">${date}</span></div>
+    <hr class="rcp-divider">
+    <div class="rcp-row"><span class="k">Student Name</span><span class="v">${s.name}</span></div>
+    <div class="rcp-row"><span class="k">GR Number</span><span class="v">${s.gr||'—'}</span></div>
+    <div class="rcp-row"><span class="k">Father's Name</span><span class="v">${s.father||'—'}</span></div>
+    <div class="rcp-row"><span class="k">CNIC / B.Form</span><span class="v">${s.cnic||'—'}</span></div>
+    <div class="rcp-row"><span class="k">Contact</span><span class="v">${s.contact||'—'}</span></div>
+    <hr class="rcp-divider">
+    <div class="rcp-row"><span class="k">From Class</span><span class="v">${from||'—'}</span></div>
+    <div class="rcp-row"><span class="k">To Class</span><span class="v">${to}</span></div>
+    <div class="rcp-row"><span class="k">Reason</span><span class="v">${reason||'—'}</span></div>
+    <div class="rcp-stamp">✅ TRANSFER CONFIRMED</div>
+    <div class="rcp-sigs" style="display:flex;justify-content:space-between;margin-top:28px;gap:8px">
+      <div class="rcp-sig" style="text-align:center;flex:1">
+        <div class="rcp-sig-line" style="width:100%;border-top:1.5px solid #D4DDED;margin-bottom:6px"></div>
+        <div style="font-size:10px;font-weight:700;color:#0B1E3D">Class Teacher</div>
+        <div style="font-size:9px;color:#888">Class ${from||'—'}</div>
+      </div>
+      <div class="rcp-sig" style="text-align:center;flex:1">
+        <div class="rcp-sig-line" style="width:100%;border-top:1.5px solid #D4DDED;margin-bottom:6px"></div>
+        <div style="font-size:10px;font-weight:700;color:#0B1E3D">Class Teacher</div>
+        <div style="font-size:9px;color:#888">Class ${to}</div>
+      </div>
+      <div class="rcp-sig" style="text-align:center;flex:1">
+        <div class="rcp-sig-line" style="width:100%;border-top:1.5px solid #D4DDED;margin-bottom:6px"></div>
+        <div style="font-size:10px;font-weight:700;color:#0B1E3D">Principal</div>
+        <div style="font-size:9px;color:#888">${SCHOOL}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function printReceipt(){
+  const c=document.getElementById('receipt-box').innerHTML;
+  const w=window.open('','_blank','width=600,height=800');
+  w.document.write(`<!DOCTYPE html><html><head><title>Receipt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:'Karla',sans-serif;padding:30px;max-width:520px;margin:0 auto}
+    .receipt{border:2px dashed #D4DDED;border-radius:12px;padding:28px}
+    .rcp-head{text-align:center;margin-bottom:18px}
+    .rcp-head h2{font-family:'Crimson Pro',serif;font-size:20px;color:#0B1E3D}
+    .rcp-title{background:#0B1E3D;color:#fff;text-align:center;padding:8px;border-radius:7px;font-size:13px;font-weight:700;letter-spacing:1.5px;margin-bottom:18px}
+    .rcp-divider{border:none;border-top:1px dashed #D4DDED;margin:12px 0}
+    .rcp-row{display:flex;justify-content:space-between;padding:5px 0;font-size:13px}
+    .rcp-row .k{color:#6B7FA3;font-weight:600}.rcp-row .v{font-weight:700}
+    .rcp-stamp{margin:18px 0;text-align:center;padding:10px;border:2.5px solid #1B6B4A;color:#1B6B4A;border-radius:8px;font-weight:900;letter-spacing:2px;font-size:13px}
+    .rcp-sigs{display:flex;justify-content:space-between;margin-top:24px}
+    .rcp-sig{text-align:center;font-size:11px;color:#6B7FA3}
+    .rcp-sig-line{width:120px;border-top:1.5px solid #D4DDED;margin:0 auto 5px}
+    @media print{body{padding:0}@page{margin:1cm}}
+  </style></head><body>${c}<script>window.onload=()=>window.print()<\/script></body></html>`);
+  w.document.close();
+}
+
+// ────────────────────────────────────────────
+// CLASS PROMOTION
+// ────────────────────────────────────────────
+function initPromoPage(){
+  document.getElementById('promo-date').value=new Date().toISOString().split('T')[0];
+  renderPromoHistory();
+  loadPromoStudents();
+}
+
+function loadPromoStudents(){
+  const from=document.getElementById('promo-from').value;
+  if(!from){document.getElementById('promo-students-preview').style.display='none';return}
+  const arr=students.filter(s=>s.cls===from&&(s.status==='Active'||s.status==='New Student'));
+  document.getElementById('promo-count-lbl').textContent=`${arr.length} students in class ${from} (Active/New):`;
+  document.getElementById('promo-tbody').innerHTML=arr.map((s,i)=>`
+    <tr><td>${i+1}</td><td><b>${s.gr||'—'}</b></td><td>${s.name}</td><td>${s.cls}</td>
+    <td><span class="badge ${statusBadge(s.status)}">${s.status}</span></td></tr>`).join('')||
+    '<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--muted)">No active students in this class</td></tr>';
+  document.getElementById('promo-students-preview').style.display='block';
+}
+
+function doPromotion(){
+  const from=document.getElementById('promo-from').value;
+  const to=document.getElementById('promo-to').value.trim();
+  const date=document.getElementById('promo-date').value;
+  const yr=document.getElementById('promo-year').value.trim();
+  if(!from||!to||!date){showAlert('promo-alert','err','From Class, To Class and Date are required!');return}
+  const arr=students.filter(s=>s.cls===from&&(s.status==='Active'||s.status==='New Student'));
+  if(!arr.length){showAlert('promo-alert','err',`${from} has no active students!`);return}
+
+  const isGraduating = to.toLowerCase().includes('graduat')||to.toLowerCase().includes('new list')||to.toLowerCase().includes('pass out');
+
+  arr.forEach(s=>{
+    const idx=students.findIndex(x=>x.id===s.id);
+    students[idx]={...s,
+      cls: s.cls,           // keep original class — do NOT change
+      status: 'Promoted',
+      promotedTo: to,
+      promotedDate: date,
+      leavingDate: date,
+      remarks:`Promoted from ${from} to ${to} — Academic Year ${yr}`
+    };
+    promotions.push({id:s.id,gr:s.gr,name:s.name,from,to,date,session:yr,graduated:isGraduating});
+  });
+
+  save();
+  hideAlert('promo-alert');
+  toast('ok',`🎓 ${arr.length} students promoted from ${from} to ${to}!`);
+  document.getElementById('promo-from').value='';
+  document.getElementById('promo-to').value='';
+  document.getElementById('promo-students-preview').style.display='none';
+  renderPromoHistory();
+  updateClassDropdowns();
+}
+
+function renderPromoHistory(){
+  const tbody=document.getElementById('promo-hist-tbody');
+  if(!promotions.length){
+    tbody.innerHTML='<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted)">No promotions yet</td></tr>';
+    return;
+  }
+  tbody.innerHTML=[...promotions].reverse().map((p,i)=>`
+    <tr>
+      <td>${i+1}</td><td>${p.gr||'—'}</td><td><b>${p.name}</b></td>
+      <td>${p.from}</td><td><b>${p.to}</b></td><td>${p.date}</td>
+      <td><span class="badge ${p.graduated?'b-transfer':'b-active'}">${p.session}</span></td>
+    </tr>`).join('');
+}
+
+function printGraduated(){
+  const w=window.open('','_blank');
+  const rows=[...promotions].reverse().map((p,i)=>`
+    <tr><td>${i+1}</td><td>${p.gr||'—'}</td><td>${p.name}</td><td>${p.from}</td>
+    <td>${p.to}</td><td>${p.date}</td><td>${p.session}</td></tr>`).join('');
+  w.document.write(`<!DOCTYPE html><html><head><title>Promotion History</title>
+  <style>body{font-family:sans-serif;padding:20px}h2{font-size:18px;margin-bottom:4px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th{background:#0B1E3D;color:#fff;padding:10px 8px;text-align:left}
+  td{padding:8px;border-bottom:1px solid #eee}
+  @media print{@page{size:A4;margin:1cm}}</style></head>
+  <body><h2>${SCHOOL}</h2><p style="color:#666;font-size:12px;margin-bottom:16px">Promotion & Graduation History — Academic Year ${ACADEMIC_YEAR}</p>
+  <table><thead><tr><th>#</th><th>GR No</th><th>Name</th><th>From</th><th>To</th><th>Date</th><th>Acad. Year</th></tr></thead>
+  <tbody>${rows||'<tr><td colspan="7" style="text-align:center;padding:20px;color:#999">No records</td></tr>'}</tbody></table>
+  <script>window.onload=()=>window.print()<\/script></body></html>`);
+  w.document.close();
+}
+
+// ────────────────────────────────────────────
+// EXCEL IMPORT
+// ────────────────────────────────────────────
+function handleFileDrop(e){
+  e.preventDefault();
+  document.getElementById('imp-dz').classList.remove('over');
+  readExcel(e.dataTransfer.files[0]);
+}
+
+function readExcel(file){
+  if(!file) return;
+  const r=new FileReader();
+  r.onload=e=>{
+    try{
+      const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+      const sn=wb.SheetNames.includes('Student Master')?'Student Master':wb.SheetNames[0];
+      const raw=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''});
+      let hr=-1;
+      for(let i=0;i<Math.min(10,raw.length);i++){
+        const r2=raw[i].map(c=>String(c).toLowerCase());
+        if(r2.some(c=>c.includes('gr no')||c.includes('name'))){hr=i;break}
+      }
+      if(hr<0) hr=2;
+      const headers=raw[hr].map(c=>String(c).trim());
+      const dataRows=raw.slice(hr+1).filter(r2=>r2.some(c=>c!==''));
+      const ci=n=>headers.findIndex(h=>n.some(x=>h.toLowerCase().includes(x)));
+      const grI=ci(['gr no','gr number']),nmI=ci(['name']);
+      const dobI=ci(['birth']),cnicI=ci(['cnic','b.form']),contI=ci(['contact','phone']);
+      const admI=ci(['admission']),stI=ci(['status']),remI=ci(['remark']);
+      importBuf=dataRows.map((r2,i)=>({
+        id:0,gr:String(grI>=0?r2[grI]:'').trim(),
+        name:String(nmI>=0?r2[nmI]:'').trim(),
+        dob:String(dobI>=0?r2[dobI]:'').trim(),
+        cnic:String(cnicI>=0?r2[cnicI]:'').trim(),
+        contact:String(contI>=0?r2[contI]:'').trim(),
+        admitDate:String(admI>=0?r2[admI]:'').trim(),
+        status:String(stI>=0?r2[stI]:'Active').trim()||'Active',
+        remarks:String(remI>=0?r2[remI]:'').trim(),
+        cls:'',photo:'',
+      })).filter(s=>s.gr||s.name);
+      if(!importBuf.length){showAlert('imp-alert','err','No valid students found. Check column headers.');return}
+      document.getElementById('imp-preview-title').textContent=`${importBuf.length} students found — Preview (first 5):`;
+      document.getElementById('imp-tbl-wrap').innerHTML=`<table class="tbl">
+        <thead><tr><th>#</th><th>GR No</th><th>Name</th><th>DOB</th><th>CNIC</th><th>Contact</th><th>Status</th></tr></thead>
+        <tbody>${importBuf.slice(0,5).map((s,i)=>`<tr><td>${i+1}</td><td>${s.gr}</td><td>${s.name}</td><td>${s.dob}</td><td>${s.cnic}</td><td>${s.contact}</td><td>${s.status}</td></tr>`).join('')}</tbody>
+      </table>`;
+      document.getElementById('imp-preview').style.display='block';
+      hideAlert('imp-alert');
+    }catch(err){showAlert('imp-alert','err','File read error: '+err.message)}
+  };
+  r.readAsArrayBuffer(file);
+}
+
+function confirmImport(){
+  let added=0,skipped=0;
+  importBuf.forEach(s=>{
+    if(s.gr&&students.find(x=>String(x.gr)===String(s.gr))){skipped++;return}
+    s.id=nextId();students.push(s);added++;
+  });
+  save();importBuf=[];
+  document.getElementById('imp-preview').style.display='none';
+  document.getElementById('imp-file').value='';
+  showAlert('imp-alert','ok',`✅ ${added} students imported!${skipped?` (${skipped} skipped — duplicate GR)`:''}`)
+  toast('ok',`✅ ${added} students imported successfully!`);
+  setTimeout(()=>showPage('students'),2000);
+}
+
+function cancelImport(){
+  importBuf=[];
+  document.getElementById('imp-preview').style.display='none';
+  document.getElementById('imp-file').value='';
+}
+
+// ────────────────────────────────────────────
+// SET CLASS FOR ALL
+// ────────────────────────────────────────────
+function doSetClass(){
+  const cls=document.getElementById('sc-class').value.trim();
+  if(!cls){toast('err','Please enter a class name!');return}
+  const mode=document.querySelector('input[name="sc-mode"]:checked').value;
+  let count=0;
+  students.forEach((s,i)=>{
+    if(s.status==='Transferred'||s.status==='Left'||s.status==='Graduated') return;
+    if(mode==='blank'&&s.cls) return;
+    students[i]={...s,cls};
+    count++;
+  });
+  save();closeModal('m-setclass');
+  document.getElementById('sc-class').value='';
+  renderStudents();
+  toast('ok',`✅ ${count} students assigned to class "${cls}" successfully!`)
+}
+
+// ────────────────────────────────────────────
+// RESET ALL DATA
+// ────────────────────────────────────────────
+function doReset(){
+  const inp=document.getElementById('reset-confirm-input').value.trim().toUpperCase();
+  if(inp!=='RESET'){toast('err','Please type RESET to confirm!');return}
+  students=[];attendance={};promotions=[];
+  localStorage.removeItem('gphss_s');
+  localStorage.removeItem('gphss_a');
+  localStorage.removeItem('gphss_p');
+  document.getElementById('reset-confirm-input').value='';
+  closeModal('m-reset');
+  save();
+  refreshDash();renderStudents();renderPromoHistory();
+  toast('ok','✅ All data reset successfully!');
+  showPage('dashboard');
+}
+
+
+// ────────────────────────────────────────────
+// PHOTO PREVIEW (simple file upload)
+// ────────────────────────────────────────────
+function previewPhoto(inp, boxId, dataId){
+  const file=inp.files[0]; if(!file) return;
+  const r=new FileReader();
+  r.onload=e=>{
+    document.getElementById(boxId).innerHTML=`<img src="${e.target.result}" alt="photo">`;
+    document.getElementById(dataId).value=e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.overlay').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')});
+});
+
+// ────────────────────────────────────────────
+// ALERT & TOAST
+// ────────────────────────────────────────────
+function showAlert(id,type,msg){
+  const el=document.getElementById(id);
+  el.className=`alert ${type==='ok'?'alert-ok':'alert-err'} show`;
+  el.innerHTML=(type==='ok'?'✅':'❌')+' '+msg;
+}
+function hideAlert(id){document.getElementById(id).className='alert'}
+
+let toastT;
+function toast(type,msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.className=`show t-${type}`;
+  clearTimeout(toastT);toastT=setTimeout(()=>t.className='',3500);
+}
+
+// ────────────────────────────────────────────
+// INIT
+// ────────────────────────────────────────────
+document.getElementById('f-admit').value=new Date().toISOString().split('T')[0];
+document.getElementById('tr-date').value=new Date().toISOString().split('T')[0];
+save();
+refreshDash();
+renderStudents();
+</script>
+</body>
+</html>
